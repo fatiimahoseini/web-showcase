@@ -1,0 +1,51 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t border-border mt-24 py-12 bg-surface/50">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
+        <span class="text-sm font-semibold text-foreground">
+          Fatima Hosseini
+        </span>
+        <span class="hidden sm:inline text-muted">&bull;</span>
+        <span class="text-xs text-muted">
+          Available for remote freelance contracts worldwide
+        </span>
+      </div>
+
+      <div class="flex items-center gap-6 text-xs text-muted font-medium">
+        <a
+          href="https://github.com/fatiimahoseini"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-foreground transition-colors"
+        >
+          GitHub
+        </a>
+        <a
+          href="https://www.linkedin.com/in/fatiimahoseini/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-foreground transition-colors"
+        >
+          LinkedIn
+        </a>
+        <a
+          href="mailto:fatiimahoseini@gmail.com"
+          class="hover:text-foreground transition-colors"
+        >
+          Email
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-8 pt-8 border-t border-border/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+      <p>&copy; {currentYear} Fatima Hosseini. All rights reserved.</p>
+      <p class="font-mono text-[11px]">
+        Designed with precision &bull; Built with Astro & Tailwind
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,83 @@
+---
+// ThemeToggle.astro
+---
+
+<button
+  id="theme-toggle"
+  type="button"
+  class="p-2 rounded-xl text-muted hover:text-foreground hover:bg-surfaceHover transition border border-transparent hover:border-border"
+  aria-label="Switch to light mode"
+>
+  <!-- Sun icon (shown in dark mode) -->
+  <svg
+    id="theme-icon-sun"
+    class="w-4 h-4"
+    fill="none"
+    stroke="currentColor"
+    viewBox="0 0 24 24"
+  >
+    <path
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+    ></path>
+  </svg>
+  <!-- Moon icon (shown in light mode) -->
+  <svg
+    id="theme-icon-moon"
+    class="w-4 h-4 hidden"
+    fill="none"
+    stroke="currentColor"
+    viewBox="0 0 24 24"
+  >
+    <path
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+    ></path>
+  </svg>
+</button>
+
+<script is:inline>
+  function setupThemeToggle() {
+    const root = document.documentElement;
+    const toggle = document.getElementById("theme-toggle");
+    const sunIcon = document.getElementById("theme-icon-sun");
+    const moonIcon = document.getElementById("theme-icon-moon");
+
+    function updateIcons() {
+      if (!sunIcon || !moonIcon) return;
+      const isDark = root.classList.contains("dark");
+      if (isDark) {
+        sunIcon.classList.remove("hidden");
+        moonIcon.classList.add("hidden");
+        if (toggle) toggle.setAttribute("aria-label", "Switch to light mode");
+      } else {
+        sunIcon.classList.add("hidden");
+        moonIcon.classList.remove("hidden");
+        if (toggle) toggle.setAttribute("aria-label", "Switch to dark mode");
+      }
+    }
+
+    if (toggle) {
+      toggle.onclick = () => {
+        const isDark = root.classList.contains("dark");
+        if (isDark) {
+          root.classList.remove("dark");
+          localStorage.setItem("showcase-theme", "light");
+        } else {
+          root.classList.add("dark");
+          localStorage.setItem("showcase-theme", "dark");
+        }
+        updateIcons();
+      };
+    }
+
+    updateIcons();
+  }
+
+  setupThemeToggle();
+  document.addEventListener("astro:after-swap", setupThemeToggle);
+</script>

@@ -1,0 +1,56 @@
+---
+import ThemeToggle from "./ThemeToggle.astro";
+---
+
+<header class="sticky top-0 z-50 w-full glass-panel border-b border-border transition-colors duration-200">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <!-- Brand -->
+    <a href="/" class="flex items-center gap-3 group">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white font-bold text-sm shadow-sm group-hover:scale-105 transition-transform">
+        F
+      </div>
+      <div class="flex flex-col">
+        <span class="text-sm font-bold tracking-tight text-foreground group-hover:text-primary-500 transition-colors">
+          Fatima Hosseini
+        </span>
+        <span class="text-[11px] text-muted font-mono tracking-tight leading-none">
+          Web & UI Designer
+        </span>
+      </div>
+    </a>
+
+    <!-- Navigation Links -->
+    <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-muted">
+      <a href="#demos" class="hover:text-foreground transition-colors">
+        Interactive Demos
+      </a>
+      <a href="#services" class="hover:text-foreground transition-colors">
+        Services
+      </a>
+      <a href="#process" class="hover:text-foreground transition-colors">
+        Workflow
+      </a>
+      <a href="#contact" class="hover:text-foreground transition-colors">
+        Contact
+      </a>
+    </nav>
+
+    <!-- Right Actions -->
+    <div class="flex items-center gap-3">
+      <!-- Availability pill -->
+      <div class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>Open for Projects</span>
+      </div>
+
+      <ThemeToggle />
+
+      <a
+        href="#contact"
+        class="inline-flex items-center justify-center px-4 py-2 rounded-xl text-xs font-semibold bg-foreground text-background hover:opacity-90 active:scale-95 transition-all shadow-sm"
+      >
+        Hire Me
+      </a>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,60 @@
+---
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Fatima Hosseini — UI/UX & High-Performance Web Design",
+  description = "Crafting bespoke, high-converting websites, Figma-to-code, and WordPress solutions for ambitious businesses and startups.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+
+    <!-- Theme initialization (defaults to dark mode) -->
+    <script is:inline>
+      (function () {
+        try {
+          var theme = localStorage.getItem("showcase-theme");
+          if (theme === "light") {
+            document.documentElement.classList.remove("dark");
+          } else {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+  </head>
+
+  <body class="min-h-screen flex flex-col relative overflow-x-hidden transition-colors duration-200">
+    <!-- Subtle Grid Background -->
+    <div class="fixed inset-0 bg-grid-pattern pointer-events-none -z-10"></div>
+
+    <Navbar />
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>
