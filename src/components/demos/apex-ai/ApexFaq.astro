@@ -1,0 +1,89 @@
+---
+// Apex AI - Interactive FAQ Accordion Section
+const faqs = [
+  {
+    q: "How does Apex differ from simple LLM API wrappers?",
+    a: "Apex is not a passive API proxy. It is an autonomous orchestration runtime built in Rust that executes Directed Acyclic Graph (DAG) task trees, parallelizes agent reasoning, manages semantic caching, and optimizes latency across multiple frontier model providers."
+  },
+  {
+    q: "Is our proprietary data ever retained or used for model training?",
+    a: "Never. We enforce zero-retention policies across all upstream providers. Your inputs, embeddings, and synthesized responses exist purely in volatile memory during stream generation and are permanently wiped immediately after delivery."
+  },
+  {
+    q: "Can we deploy Apex inside our own private cloud VPC?",
+    a: "Yes. Our Enterprise tier offers containerized Helm charts and Terraform recipes for direct deployment onto AWS (EKS), GCP (GKE), Azure (AKS), or bare-metal Kubernetes clusters with complete air-gapped isolation."
+  },
+  {
+    q: "What programming languages and SDKs are supported?",
+    a: "We provide official, fully-typed SDKs for TypeScript/JavaScript, Python, and Go. Additionally, any language with standard HTTP/2 and Server-Sent Events (SSE) support can integrate with our REST and gRPC endpoints."
+  },
+  {
+    q: "Can I customize or white-label this layout for my own startup?",
+    a: "Absolutely. This entire frontend architecture is engineered cleanly with Astro and Tailwind CSS by Fatima Hosseini. It is fully modular, type-safe, and ready for commercial licensing or tailored deployment."
+  }
+];
+---
+
+<section id="faq" class="py-24 border-t border-white/5 bg-[#030712]">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-xl mx-auto mb-14">
+      <span class="text-xs font-mono uppercase tracking-widest text-cyan-400 font-semibold mb-3 block">
+        Frequently Asked Questions
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+        Everything You Need to Know.
+      </h2>
+    </div>
+
+    <!-- Accordion Container -->
+    <div class="space-y-4">
+      {faqs.map((faq, idx) => (
+        <div class="faq-item rounded-2xl border border-white/10 bg-slate-950/40 overflow-hidden transition-all duration-200">
+          <button
+            type="button"
+            class="faq-toggle w-full p-6 text-left flex items-center justify-between gap-4 text-white hover:text-cyan-300 transition-colors"
+            data-index={idx}
+          >
+            <span class="text-base sm:text-lg font-semibold tracking-tight">{faq.q}</span>
+            <span class="faq-icon w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0 transition-transform duration-300">
+              <svg class="w-4 h-4 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </span>
+          </button>
+          <div class="faq-answer hidden px-6 pb-6 pt-1 text-sm text-slate-300 leading-relaxed font-light border-t border-white/5">
+            {faq.a}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  const toggles = document.querySelectorAll(".faq-toggle");
+
+  toggles.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const parent = btn.closest(".faq-item");
+      if (!parent) return;
+      const answer = parent.querySelector(".faq-answer");
+      const icon = parent.querySelector(".faq-icon");
+
+      const isHidden = answer.classList.contains("hidden");
+
+      // Close all others
+      document.querySelectorAll(".faq-item").forEach((item) => {
+        item.querySelector(".faq-answer")?.classList.add("hidden");
+        item.querySelector(".faq-icon")?.classList.remove("rotate-180");
+        item.classList.remove("border-cyan-500/30", "bg-slate-900/40");
+      });
+
+      if (isHidden && answer && icon) {
+        answer.classList.remove("hidden");
+        icon.classList.add("rotate-180");
+        parent.classList.add("border-cyan-500/30", "bg-slate-900/40");
+      }
+    });
+  });
+</script>

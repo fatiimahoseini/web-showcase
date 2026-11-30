@@ -1,0 +1,82 @@
+---
+import ApexNavbar from "../../components/demos/apex-ai/ApexNavbar.astro";
+import ApexHero from "../../components/demos/apex-ai/ApexHero.astro";
+import ApexFeatures from "../../components/demos/apex-ai/ApexFeatures.astro";
+import ApexPricing from "../../components/demos/apex-ai/ApexPricing.astro";
+import ApexFaq from "../../components/demos/apex-ai/ApexFaq.astro";
+import ApexFooter from "../../components/demos/apex-ai/ApexFooter.astro";
+import DemoFloatingBar from "../../components/demos/apex-ai/DemoFloatingBar.astro";
+import "../../styles/global.css";
+---
+
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apex AI — Autonomous Neural Agents SaaS Platform | Demo by Fatima Hosseini</title>
+    <meta
+      name="description"
+      content="A high-converting, production-ready SaaS & AI landing page designed with modern micro-interactions, live prompt playground, and dynamic pricing switcher."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Apex AI — Autonomous Neural Agents SaaS Platform" />
+    <meta
+      property="og:description"
+      content="Production-ready interactive SaaS concept built with Astro and Tailwind CSS by Fatima Hosseini."
+    />
+    <meta property="og:type" content="website" />
+
+    <style is:global>
+      /* Scoped custom scrollbars and smooth selection for Apex AI */
+      ::selection {
+        background: rgba(6, 182, 212, 0.3);
+        color: #ffffff;
+      }
+      
+      /* Subtle custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #030712;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #1e293b;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #334155;
+      }
+    </style>
+  </head>
+
+  <body class="bg-[#030712] text-slate-100 font-sans min-h-screen relative antialiased selection:bg-cyan-500/20 selection:text-cyan-200">
+    <!-- Apex AI Navbar -->
+    <ApexNavbar />
+
+    <!-- Main Content -->
+    <main>
+      <!-- Hero with Interactive Prompt Simulator -->
+      <ApexHero />
+
+      <!-- Deep Architecture & Interactive Feature Tabs -->
+      <ApexFeatures />
+
+      <!-- Dynamic Pricing with Live Switcher -->
+      <ApexPricing />
+
+      <!-- Interactive FAQ Accordion -->
+      <ApexFaq />
+    </main>
+
+    <!-- Footer & Final CTA -->
+    <ApexFooter />
+
+    <!-- Floating Showcase Bar (Always connects visitor back to Fatima) -->
+    <DemoFloatingBar templateName="Apex AI SaaS (Concept #1)" />
+  </body>
+</html>

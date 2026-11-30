@@ -1,0 +1,268 @@
+---
+// Apex AI - Hero Section with Enhanced Cosmic Horizon & Interactive Neural Prompt Simulator
+---
+
+<section id="playground" class="relative pt-16 pb-28 sm:pt-20 sm:pb-32 overflow-hidden">
+  <!-- COSMIC HORIZON & AURORA ORBITAL BACKGROUND -->
+  <div class="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
+    <!-- Top Horizon Glowing Laser Line -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 max-w-5xl h-[1px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-80 blur-[0.5px]"></div>
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 max-w-2xl h-16 bg-cyan-500/15 blur-2xl"></div>
+
+    <!-- Radial Aurora Glows -->
+    <div class="absolute top-12 left-1/2 -translate-x-1/2 w-[800px] h-[420px] bg-gradient-to-tr from-cyan-600/20 via-blue-600/15 to-indigo-700/20 blur-[150px] rounded-full"></div>
+    <div class="absolute top-48 left-1/4 w-[350px] h-[250px] bg-cyan-500/10 blur-[120px] rounded-full"></div>
+
+    <!-- Concentric Orbital Ellipses -->
+    <div class="absolute top-6 left-1/2 -translate-x-1/2 w-[980px] h-[520px] rounded-[100%] border border-cyan-500/10 pointer-events-none"></div>
+    <div class="absolute top-16 left-1/2 -translate-x-1/2 w-[760px] h-[380px] rounded-[100%] border border-indigo-500/15 border-dashed pointer-events-none"></div>
+    <div class="absolute top-28 left-1/2 -translate-x-1/2 w-[520px] h-[260px] rounded-[100%] border border-cyan-400/15 pointer-events-none"></div>
+
+    <!-- Tech Node Badges (Ambient Floating Elements) -->
+    <div class="hidden xl:flex items-center gap-2 absolute top-28 left-16 px-3 py-1.5 rounded-lg bg-white/[0.02] border border-white/5 backdrop-blur-sm text-[10px] font-mono text-cyan-400/70">
+      <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span>
+      <span>CLUSTER_NODE // US-EAST-1 (Active)</span>
+    </div>
+
+    <div class="hidden xl:flex items-center gap-2 absolute top-36 right-16 px-3 py-1.5 rounded-lg bg-white/[0.02] border border-white/5 backdrop-blur-sm text-[10px] font-mono text-indigo-400/70">
+      <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+      <span>LATENCY_BENCHMARK: 18ms SLA</span>
+    </div>
+
+    <!-- Dot Matrix Grid with Radial Mask -->
+    <div class="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_40%,#000_60%,transparent_100%)] opacity-50"></div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Announcement Pill -->
+    <div class="flex justify-center mb-6">
+      <a
+        href="#features"
+        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.04] border border-cyan-500/30 text-xs font-mono text-cyan-300 hover:bg-white/[0.08] hover:border-cyan-400 transition-all shadow-[0_0_20px_-3px_rgba(6,182,212,0.3)] group"
+      >
+        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+        <span>Apex Neural Core 2.4 is Live</span>
+        <span class="text-slate-400 group-hover:translate-x-0.5 transition-transform">&rarr;</span>
+      </a>
+    </div>
+
+    <!-- Main Headline -->
+    <div class="max-w-4xl mx-auto text-center">
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.12]">
+        Autonomous AI Agents for <br class="hidden sm:inline" />
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400">
+          High-Velocity Teams.
+        </span>
+      </h1>
+
+      <p class="mt-6 text-base sm:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed font-light">
+        Deploy specialized neural agent workflows directly onto your infrastructure. Automate complex data analysis, code synthesis, and enterprise operations with sub-50ms latency.
+      </p>
+
+      <!-- Instant Access Form -->
+      <form id="hero-waitlist-form" class="mt-8 max-w-md mx-auto flex flex-col sm:flex-row gap-2.5">
+        <div class="relative flex-1">
+          <input
+            type="email"
+            id="hero-email-input"
+            required
+            placeholder="Enter your work email..."
+            class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
+          />
+        </div>
+        <button
+          type="submit"
+          id="hero-submit-btn"
+          class="px-6 py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-600 text-white hover:opacity-95 active:scale-95 transition-all shadow-lg shadow-cyan-500/25 shrink-0 flex items-center justify-center gap-2"
+        >
+          <span>Get Free Key</span>
+          <span>&rarr;</span>
+        </button>
+      </form>
+
+      <!-- Feedback container -->
+      <div id="hero-form-feedback" class="mt-3 text-xs font-mono text-cyan-300 hidden"></div>
+    </div>
+
+    <!-- INTERACTIVE AI PROMPT PLAYGROUND MOCKUP -->
+    <div class="mt-14 max-w-4xl mx-auto">
+      <div class="relative rounded-2xl border border-white/10 bg-slate-950/80 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.8)] overflow-hidden">
+        <!-- Window Chrome / Header -->
+        <div class="px-4 py-3 border-b border-white/10 bg-white/[0.02] flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+            <span class="ml-2 text-xs font-mono text-slate-400">apex-agent-sandbox v2.4</span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-cyan-950/80 border border-cyan-800/40 text-cyan-300">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span>
+              Live Playground
+            </span>
+            <span class="text-xs font-mono text-slate-500 hidden sm:inline">Engine: Neural-Hybrid-v4</span>
+          </div>
+        </div>
+
+        <!-- Playground Body -->
+        <div class="p-6">
+          <div class="flex flex-col gap-4">
+            <!-- Preset Prompt Chips -->
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-mono text-slate-400">Try quick prompt:</span>
+              <button
+                type="button"
+                class="prompt-preset-btn px-3 py-1 rounded-lg bg-white/5 hover:bg-cyan-500/10 hover:border-cyan-500/30 border border-white/10 text-xs text-slate-300 hover:text-cyan-300 transition-all font-mono"
+                data-prompt="Generate clean SQL schema for Stripe multi-tenant subscriptions with audit logs."
+                data-output="-- Apex Neural SQL Generator v2.4\nCREATE TABLE subscriptions (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  tenant_id UUID NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,\n  stripe_customer_id VARCHAR(64) UNIQUE NOT NULL,\n  plan_tier VARCHAR(32) NOT NULL CHECK (plan_tier IN ('starter', 'pro', 'enterprise')),\n  status VARCHAR(20) NOT NULL DEFAULT 'active',\n  current_period_end TIMESTAMPTZ NOT NULL,\n  created_at TIMESTAMPTZ DEFAULT clock_timestamp()\n);\nCREATE INDEX idx_subscriptions_tenant ON subscriptions(tenant_id, status);"
+                data-meta="Generated in 28ms &bull; 100% Type-safe &bull; Production Ready"
+              >
+                ⚡ SQL Schema
+              </button>
+              <button
+                type="button"
+                class="prompt-preset-btn px-3 py-1 rounded-lg bg-white/5 hover:bg-cyan-500/10 hover:border-cyan-500/30 border border-white/10 text-xs text-slate-300 hover:text-cyan-300 transition-all font-mono"
+                data-prompt="Analyze customer churn anomalies and calculate retention lift from AI onboarding."
+                data-output="== [Apex Cognitive Synthesis Report] ==\nAnalysis on 14,280 active enterprise cohort records:\n• Baseline 30-Day Churn: 4.82%\n• AI-Guided Workflow Cohort Churn: 1.94% (▼ 59.7% reduction)\n• Primary Churn Driver: Incomplete API webhook integration on Day 3.\n• Action Auto-Dispatched: Trigger automated webhook verification assistant."
+                data-meta="Processed 14.2k events in 42ms &bull; Confidence: 99.4%"
+              >
+                📊 Churn Analytics
+              </button>
+              <button
+                type="button"
+                class="prompt-preset-btn px-3 py-1 rounded-lg bg-white/5 hover:bg-cyan-500/10 hover:border-cyan-500/30 border border-white/10 text-xs text-slate-300 hover:text-cyan-300 transition-all font-mono"
+                data-prompt="Summarize SOC2 Type II compliance policy for multi-region vector storage."
+                data-output="[SOC2 Type II Summary — Multi-Region Vector Data]\n1. At-Rest Encryption: AES-256 with Customer-Managed KMS keys.\n2. In-Transit: TLS 1.3 enforced across all cluster RPC bridges.\n3. Zero-Knowledge: Tenant embeddings are ephemeral; zero model retraining on client vectors.\n4. Audit Trail: Immutable tamper-proof append-only ledger active."
+                data-meta="Audit verified &bull; Regulatory: ISO 27001 & SOC2 Compliant"
+              >
+                🛡️ SOC2 Audit
+              </button>
+            </div>
+
+            <!-- Prompt Input Box -->
+            <div class="relative">
+              <textarea
+                id="playground-prompt-input"
+                rows="2"
+                class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-white/10 text-white font-mono text-xs sm:text-sm focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all resize-none"
+                placeholder="Type any engineering prompt, or click a preset chip above..."
+              >Generate clean SQL schema for Stripe multi-tenant subscriptions with audit logs.</textarea>
+              
+              <button
+                type="button"
+                id="playground-run-btn"
+                class="absolute right-2.5 bottom-3 px-4 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-mono font-bold text-xs flex items-center gap-1.5 transition-all shadow-md active:scale-95"
+              >
+                <span id="btn-icon">▶</span>
+                <span id="btn-text">Execute</span>
+              </button>
+            </div>
+
+            <!-- Output Screen / Terminal -->
+            <div class="rounded-xl border border-white/10 bg-black/80 p-4 font-mono text-xs overflow-hidden">
+              <div class="flex items-center justify-between pb-2 mb-3 border-b border-white/10 text-[11px] text-slate-400">
+                <span class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span id="output-status">Neural Output Stream</span>
+                </span>
+                <span id="output-meta" class="text-cyan-400 text-[10px]">
+                  Generated in 28ms &bull; 100% Type-safe &bull; Production Ready
+                </span>
+              </div>
+
+              <!-- Content Area -->
+              <pre id="output-pre" class="text-slate-200 whitespace-pre-wrap leading-relaxed overflow-x-auto max-h-56 scrollbar-thin">-- Apex Neural SQL Generator v2.4
+CREATE TABLE subscriptions (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  tenant_id UUID NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,\n  stripe_customer_id VARCHAR(64) UNIQUE NOT NULL,\n  plan_tier VARCHAR(32) NOT NULL CHECK (plan_tier IN ('starter', 'pro', 'enterprise')),\n  status VARCHAR(20) NOT NULL DEFAULT 'active',\n  current_period_end TIMESTAMPTZ NOT NULL,\n  created_at TIMESTAMPTZ DEFAULT clock_timestamp()\n);\nCREATE INDEX idx_subscriptions_tenant ON subscriptions(tenant_id, status);</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS / PROOF COUNTERS -->
+    <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 text-center border-y border-white/10 py-8">
+      <div>
+        <div class="text-3xl sm:text-4xl font-extrabold text-white font-mono">99.99%</div>
+        <div class="text-xs text-slate-400 mt-1 uppercase tracking-wider font-mono">Uptime SLA</div>
+      </div>
+      <div>
+        <div class="text-3xl sm:text-4xl font-extrabold text-cyan-400 font-mono">&lt;42ms</div>
+        <div class="text-xs text-slate-400 mt-1 uppercase tracking-wider font-mono">P99 Inference Latency</div>
+      </div>
+      <div>
+        <div class="text-3xl sm:text-4xl font-extrabold text-white font-mono">4.8M+</div>
+        <div class="text-xs text-slate-400 mt-1 uppercase tracking-wider font-mono">Daily Agent Workflows</div>
+      </div>
+      <div>
+        <div class="text-3xl sm:text-4xl font-extrabold text-indigo-400 font-mono">Zero</div>
+        <div class="text-xs text-slate-400 mt-1 uppercase tracking-wider font-mono">Data Retention Risk</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  // Waitlist simulation
+  const form = document.getElementById("hero-waitlist-form");
+  const feedback = document.getElementById("hero-form-feedback");
+  const emailInput = document.getElementById("hero-email-input");
+
+  if (form && feedback && emailInput) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = emailInput.value;
+      feedback.classList.remove("hidden");
+      feedback.innerHTML = `🎉 <span class="font-bold text-white">${email}</span> is added to Beta! Verification email dispatched.`;
+      emailInput.value = "";
+    });
+  }
+
+  // Interactive Prompt Playground
+  const promptInput = document.getElementById("playground-prompt-input");
+  const outputPre = document.getElementById("output-pre");
+  const outputMeta = document.getElementById("output-meta");
+  const outputStatus = document.getElementById("output-status");
+  const runBtn = document.getElementById("playground-run-btn");
+  const presetBtns = document.querySelectorAll(".prompt-preset-btn");
+
+  presetBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const p = btn.getAttribute("data-prompt");
+      const out = btn.getAttribute("data-output");
+      const meta = btn.getAttribute("data-meta");
+      if (promptInput) promptInput.value = p;
+      simulateGeneration(out, meta);
+    });
+  });
+
+  if (runBtn) {
+    runBtn.addEventListener("click", () => {
+      const currentVal = promptInput ? promptInput.value : "";
+      simulateGeneration(
+        `[Custom Neural Execution Completed]\nGenerated optimal model dispatch for: "${currentVal}"\n✓ Synthesized execution tree with 3 parallel agents\n✓ All assertions verified with 0 warnings.`,
+        "Generated in 36ms • Custom Execution"
+      );
+    });
+  }
+
+  function simulateGeneration(fullText, metaText) {
+    if (!outputPre || !outputStatus || !outputMeta) return;
+    outputStatus.textContent = "Synthesizing output...";
+    outputPre.textContent = "";
+    outputMeta.textContent = "Processing tokens...";
+
+    let i = 0;
+    const interval = setInterval(() => {
+      if (i < fullText.length) {
+        outputPre.textContent += fullText.slice(i, i + 8);
+        i += 8;
+      } else {
+        clearInterval(interval);
+        outputPre.textContent = fullText;
+        outputStatus.textContent = "Neural Output Stream";
+        outputMeta.textContent = metaText;
+      }
+    }, 15);
+  }
+</script>

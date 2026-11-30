@@ -1,0 +1,110 @@
+---
+// Apex AI - Bottom CTA & Enterprise Footer
+const currentYear = new Date().getFullYear();
+---
+
+<!-- FINAL CTA BANNER -->
+<section class="py-20 border-t border-white/5 bg-gradient-to-b from-[#030712] via-slate-950 to-[#030712] relative overflow-hidden">
+  <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(6,182,212,0.15),transparent_70%)] pointer-events-none"></div>
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative text-center">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-xs font-mono text-cyan-300 mb-6">
+      <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+      <span>Instant 14-Day Sandbox Access</span>
+    </div>
+
+    <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+      Ready to deploy autonomous intelligence?
+    </h2>
+
+    <p class="mt-4 text-base sm:text-lg text-slate-300 max-w-xl mx-auto font-light leading-relaxed">
+      Join over 4,000+ engineers building high-throughput agent workflows with Apex Neural Core.
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+      <a
+        href="#playground"
+        class="px-8 py-3.5 rounded-xl text-sm font-bold bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-500 text-slate-950 hover:opacity-95 active:scale-95 transition-all shadow-xl shadow-cyan-500/20 flex items-center gap-2"
+      >
+        <span>Launch Sandbox Playground</span>
+        <span>&rarr;</span>
+      </a>
+
+      <a
+        href="/#contact"
+        class="px-6 py-3.5 rounded-xl text-sm font-semibold border border-white/10 hover:border-white/20 bg-white/5 hover:bg-white/10 text-white transition-all"
+      >
+        Hire Fatima to Build This For You
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN FOOTER -->
+<footer class="border-t border-white/10 bg-[#02050b] pt-16 pb-28 text-slate-400 text-xs font-mono">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-8 pb-12 border-b border-white/10">
+      <!-- Col 1: Brand Info -->
+      <div class="col-span-2">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-cyan-500 to-indigo-600 p-[1px]">
+            <div class="w-full h-full bg-[#030712] rounded-[7px] flex items-center justify-center text-cyan-400 font-bold text-xs">
+              ▲
+            </div>
+          </div>
+          <span class="text-base font-bold text-white tracking-tight font-sans">
+            Apex<span class="text-cyan-400">.ai</span>
+          </span>
+        </div>
+        <p class="text-slate-400 text-xs leading-relaxed max-w-sm font-sans mb-4">
+          Autonomous multi-agent orchestration runtime engineered for extreme throughput and sub-50ms enterprise operations.
+        </p>
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-white/5 border border-white/10 text-[11px] text-emerald-400">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span>All 35 Edge Clusters Operational (99.99%)</span>
+        </div>
+      </div>
+
+      <!-- Col 2: Platform -->
+      <div>
+        <h4 class="text-white font-bold mb-3 font-sans">Platform</h4>
+        <ul class="space-y-2">
+          <li><a href="#playground" class="hover:text-cyan-400 transition-colors">Neural Playground</a></li>
+          <li><a href="#features" class="hover:text-cyan-400 transition-colors">Swarm Orchestration</a></li>
+          <li><a href="#features" class="hover:text-cyan-400 transition-colors">Vector Engine</a></li>
+          <li><a href="#pricing" class="hover:text-cyan-400 transition-colors">Pricing Calculator</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Developers -->
+      <div>
+        <h4 class="text-white font-bold mb-3 font-sans">Developers</h4>
+        <ul class="space-y-2">
+          <li><a href="#playground" class="hover:text-cyan-400 transition-colors">TypeScript SDK</a></li>
+          <li><a href="#playground" class="hover:text-cyan-400 transition-colors">Python Library</a></li>
+          <li><a href="#playground" class="hover:text-cyan-400 transition-colors">REST / gRPC APIs</a></li>
+          <li><a href="#faq" class="hover:text-cyan-400 transition-colors">Documentation</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Licensing -->
+      <div>
+        <h4 class="text-white font-bold mb-3 font-sans">Template &amp; Hire</h4>
+        <ul class="space-y-2">
+          <li><a href="/" class="hover:text-cyan-400 transition-colors">Showcase Home</a></li>
+          <li><a href="/#contact" class="hover:text-cyan-400 transition-colors">Hire Fatima</a></li>
+          <li><a href="mailto:fatiimahoseini@gmail.com" class="hover:text-cyan-400 transition-colors">Custom Builds</a></li>
+          <li><a href="https://github.com/fatiimahoseini" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom copyright -->
+    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
+      <p>&copy; {currentYear} Apex AI Inc. Concept &amp; Code designed by Fatima Hosseini.</p>
+      <p class="text-slate-400">
+        Ready for production deployment &bull; 100% Static &bull; Astro + Tailwind
+      </p>
+    </div>
+  </div>
+</footer>

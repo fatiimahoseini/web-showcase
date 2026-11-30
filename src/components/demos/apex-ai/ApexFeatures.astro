@@ -1,0 +1,315 @@
+---
+// Apex AI - Interactive Features & Architecture Section
+---
+
+<section id="features" class="py-24 border-t border-white/5 bg-[#030712] relative">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-16">
+      <span class="text-xs font-mono uppercase tracking-widest text-cyan-400 font-semibold mb-3 block">
+        Next-Gen Architecture
+      </span>
+      <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+        Engineered for Extreme Throughput &amp; Zero Friction.
+      </h2>
+      <p class="mt-4 text-base sm:text-lg text-slate-400 leading-relaxed font-light">
+        A unified neural orchestration engine built from scratch in Rust and C++ to eliminate latency bottlenecks in enterprise agent deployments.
+      </p>
+    </div>
+
+    <!-- MAIN INTERACTIVE FEATURE TABS -->
+    <div class="rounded-3xl border border-white/10 bg-slate-950/60 p-4 sm:p-8 backdrop-blur-xl mb-12 shadow-2xl">
+      <!-- Tab Controls -->
+      <div class="flex flex-wrap gap-2 pb-6 border-b border-white/10" id="feature-tabs-nav">
+        <button
+          type="button"
+          class="feature-tab-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 bg-cyan-500/10 text-cyan-300 border border-cyan-500/30"
+          data-target="tab-orchestration"
+        >
+          <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+          <span>Autonomous Swarms</span>
+        </button>
+        <button
+          type="button"
+          class="feature-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 bg-white/5 text-slate-400 hover:text-white border border-transparent"
+          data-target="tab-vector"
+        >
+          <span class="w-2 h-2 rounded-full bg-slate-500"></span>
+          <span>Vector Streaming</span>
+        </button>
+        <button
+          type="button"
+          class="feature-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 bg-white/5 text-slate-400 hover:text-white border border-transparent"
+          data-target="tab-security"
+        >
+          <span class="w-2 h-2 rounded-full bg-slate-500"></span>
+          <span>Air-Gapped Security</span>
+        </button>
+      </div>
+
+      <!-- Tab Content Panels -->
+      <div class="pt-8">
+        <!-- Panel 1: Orchestration -->
+        <div id="tab-orchestration" class="feature-tab-panel grid lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <span class="text-xs font-mono text-cyan-400 font-medium">CAPABILITY 01</span>
+            <h3 class="text-2xl sm:text-3xl font-bold text-white mt-2 mb-4">
+              Parallel Multi-Agent Swarm Orchestration
+            </h3>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed font-light mb-6">
+              Instead of single serial prompt chains, Apex splits heavy enterprise queries across a mesh of specialized micro-agents: a Research agent, a Code Auditor agent, and a Quality Assurance agent all working concurrently.
+            </p>
+            <ul class="space-y-3 text-xs sm:text-sm text-slate-300 font-mono">
+              <li class="flex items-center gap-2.5">
+                <span class="text-cyan-400 font-bold">✓</span>
+                <span>Automatic DAG dependency resolution</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="text-cyan-400 font-bold">✓</span>
+                <span>Sub-10ms inter-agent message passing</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="text-cyan-400 font-bold">✓</span>
+                <span>Self-healing retry & loop detection</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-black/60 p-5 font-mono text-xs">
+            <div class="flex items-center justify-between pb-3 border-b border-white/10 mb-4 text-slate-400">
+              <span>Swarm Execution Tree</span>
+              <span class="text-emerald-400">● 3 Agents Active</span>
+            </div>
+            <div class="space-y-2.5">
+              <div class="p-3 rounded-lg bg-cyan-950/40 border border-cyan-800/40 flex items-center justify-between">
+                <div>
+                  <div class="text-cyan-300 font-bold">Agent_01 :: Data Extractor</div>
+                  <div class="text-[10px] text-slate-400">Gleaning 500k Postgres records</div>
+                </div>
+                <span class="text-xs text-cyan-400 font-bold">DONE 12ms</span>
+              </div>
+              <div class="p-3 rounded-lg bg-blue-950/40 border border-blue-800/40 flex items-center justify-between">
+                <div>
+                  <div class="text-blue-300 font-bold">Agent_02 :: Neural Reasoning</div>
+                  <div class="text-[10px] text-slate-400">Claude 3.5 Sonnet pipeline</div>
+                </div>
+                <span class="text-xs text-blue-400 font-bold">DONE 26ms</span>
+              </div>
+              <div class="p-3 rounded-lg bg-indigo-950/40 border border-indigo-800/40 flex items-center justify-between">
+                <div>
+                  <div class="text-indigo-300 font-bold">Agent_03 :: Output Validator</div>
+                  <div class="text-[10px] text-slate-400">Formal verification & unit tests</div>
+                </div>
+                <span class="text-xs text-emerald-400 font-bold">100% PASS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Vector Streaming (Hidden by default) -->
+        <div id="tab-vector" class="feature-tab-panel hidden grid lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <span class="text-xs font-mono text-cyan-400 font-medium">CAPABILITY 02</span>
+            <h3 class="text-2xl sm:text-3xl font-bold text-white mt-2 mb-4">
+              Real-time Vector Ingestion &amp; Hybrid Search
+            </h3>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed font-light mb-6">
+              Connect your Notion, Confluence, GitHub repos, and SQL stores with zero ETL pipelines. Continuous embedding generation with hybrid sparse+dense indexing for 99.8% precision.
+            </p>
+            <ul class="space-y-3 text-xs sm:text-sm text-slate-300 font-mono">
+              <li class="flex items-center gap-2.5">
+                <span class="text-cyan-400 font-bold">✓</span>
+                <span>HNSW index with cosine & dot-product distance</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="text-cyan-400 font-bold">✓</span>
+                <span>Sub-5ms semantic chunk retrieval</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="text-cyan-400 font-bold">✓</span>
+                <span>Instant automated incremental sync</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-black/60 p-5 font-mono text-xs">
+            <div class="flex items-center justify-between pb-3 border-b border-white/10 mb-4 text-slate-400">
+              <span>Vector Stream Performance</span>
+              <span class="text-cyan-400">Throughput: 140k/sec</span>
+            </div>
+            <div class="space-y-3">
+              <div class="space-y-1">
+                <div class="flex justify-between text-[11px]">
+                  <span class="text-slate-300">Semantic Matching Accuracy</span>
+                  <span class="text-cyan-400">99.8%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-cyan-400 to-blue-500 w-[99.8%] rounded-full"></div>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <div class="flex justify-between text-[11px]">
+                  <span class="text-slate-300">Memory Footprint per 1M Vectors</span>
+                  <span class="text-cyan-400">128 MB</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-cyan-400 to-indigo-500 w-[35%] rounded-full"></div>
+                </div>
+              </div>
+              <div class="p-3 mt-4 rounded-lg bg-white/[0.03] border border-white/5 text-[11px] text-slate-400">
+                Index Status: Quantized FP8 active &bull; Cache hit ratio 98.4%
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: Air-Gapped Security (Hidden by default) -->
+        <div id="tab-security" class="feature-tab-panel hidden grid lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <span class="text-xs font-mono text-cyan-400 font-medium">CAPABILITY 03</span>
+            <h3 class="text-2xl sm:text-3xl font-bold text-white mt-2 mb-4">
+              Enterprise Air-Gapped &amp; Zero-Retention
+            </h3>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed font-light mb-6">
+              Full sovereignty over your intellectual property. Deploy entirely inside your VPC (AWS, GCP, Azure) or leverage our air-gapped dedicated hardware clusters.
+            </p>
+            <ul class="space-y-3 text-xs sm:text-sm text-slate-300 font-mono">
+              <li class="flex items-center gap-2.5">
+                <span class="text-cyan-400 font-bold">✓</span>
+                <span>Zero model retraining on customer data guaranteed</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="text-cyan-400 font-bold">✓</span>
+                <span>SOC2 Type II, HIPAA, and GDPR certified</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="text-cyan-400 font-bold">✓</span>
+                <span>End-to-end cryptographic audit logs</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-black/60 p-5 font-mono text-xs">
+            <div class="flex items-center justify-between pb-3 border-b border-white/10 mb-4 text-slate-400">
+              <span>Security Protocols</span>
+              <span class="text-emerald-400">🔒 Enforced</span>
+            </div>
+            <div class="space-y-2">
+              <div class="p-2.5 rounded bg-white/5 flex items-center justify-between">
+                <span class="text-slate-300">VPC Peering</span>
+                <span class="text-emerald-400">CONNECTED</span>
+              </div>
+              <div class="p-2.5 rounded bg-white/5 flex items-center justify-between">
+                <span class="text-slate-300">KMS Key Rotation</span>
+                <span class="text-emerald-400">AUTOMATIC 24h</span>
+              </div>
+              <div class="p-2.5 rounded bg-white/5 flex items-center justify-between">
+                <span class="text-slate-300">Zero-Data Retention</span>
+                <span class="text-emerald-400">CONTRACTUAL SLA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BENTO GRID (SECONDARY HIGHLIGHTS) -->
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Bento 1: Model Agnostic Switcher -->
+      <div class="p-6 rounded-2xl border border-white/10 bg-slate-950/40 hover:border-cyan-500/30 transition-all flex flex-col justify-between">
+        <div>
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center mb-5">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+            </svg>
+          </div>
+          <h4 class="text-lg font-bold text-white mb-2">Model Agnostic Router</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Dynamically routes prompts to the fastest, cheapest model: Claude 3.5, GPT-4o, or Gemini 1.5 Pro without changing a line of code.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-white/10 flex gap-1.5 flex-wrap">
+          <span class="px-2 py-0.5 rounded bg-white/5 text-[10px] font-mono text-slate-300 border border-white/5">Claude 3.5</span>
+          <span class="px-2 py-0.5 rounded bg-white/5 text-[10px] font-mono text-slate-300 border border-white/5">GPT-4o</span>
+          <span class="px-2 py-0.5 rounded bg-white/5 text-[10px] font-mono text-slate-300 border border-white/5">Gemini Pro</span>
+        </div>
+      </div>
+
+      <!-- Bento 2: 1-Line SDK Setup -->
+      <div class="p-6 rounded-2xl border border-white/10 bg-slate-950/40 hover:border-cyan-500/30 transition-all flex flex-col justify-between">
+        <div>
+          <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center mb-5">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+            </svg>
+          </div>
+          <h4 class="text-lg font-bold text-white mb-2">Developer First SDK</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            First-class TypeScript, Python, and Go libraries with end-to-end typed schema validation and streaming SSE support.
+          </p>
+        </div>
+        <div class="mt-6 p-2 rounded-lg bg-black/80 border border-white/10 font-mono text-[11px] text-cyan-300">
+          npm i @apex/sdk
+        </div>
+      </div>
+
+      <!-- Bento 3: Global Edge Mesh -->
+      <div class="p-6 rounded-2xl border border-white/10 bg-slate-950/40 hover:border-cyan-500/30 transition-all flex flex-col justify-between">
+        <div>
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center mb-5">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064" />
+            </svg>
+          </div>
+          <h4 class="text-lg font-bold text-white mb-2">Edge Routing Mesh</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            35 global edge regions ensure user requests execute within 15ms of their nearest geographic cluster.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-slate-400">
+          <span>Global Latency</span>
+          <span class="text-emerald-400 font-bold">&lt;14ms avg</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  const tabBtns = document.querySelectorAll(".feature-tab-btn");
+  const tabPanels = document.querySelectorAll(".feature-tab-panel");
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.getAttribute("data-target");
+
+      // Reset buttons
+      tabBtns.forEach((b) => {
+        b.classList.remove("active", "bg-cyan-500/10", "text-cyan-300", "border-cyan-500/30");
+        b.classList.add("bg-white/5", "text-slate-400", "border-transparent");
+        const dot = b.querySelector("span:first-child");
+        if (dot) {
+          dot.classList.remove("bg-cyan-400");
+          dot.classList.add("bg-slate-500");
+        }
+      });
+
+      // Activate clicked button
+      btn.classList.add("active", "bg-cyan-500/10", "text-cyan-300", "border-cyan-500/30");
+      btn.classList.remove("bg-white/5", "text-slate-400", "border-transparent");
+      const activeDot = btn.querySelector("span:first-child");
+      if (activeDot) {
+        activeDot.classList.remove("bg-slate-500");
+        activeDot.classList.add("bg-cyan-400");
+      }
+
+      // Show matching panel
+      tabPanels.forEach((panel) => {
+        if (panel.id === targetId) {
+          panel.classList.remove("hidden");
+        } else {
+          panel.classList.add("hidden");
+        }
+      });
+    });
+  });
+</script>

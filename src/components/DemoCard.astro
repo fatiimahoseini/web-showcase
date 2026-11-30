@@ -8,9 +8,10 @@ interface Props {
   gradient: string;
   demoUrl?: string;
   features: string[];
+  image?: string;
 }
 
-const { title, category, description, tags, status, gradient, demoUrl, features } = Astro.props;
+const { title, category, description, tags, status, gradient, demoUrl, features, image } = Astro.props;
 ---
 
 <div class="group relative rounded-2xl border border-border bg-surface hover:border-borderHover transition-all duration-300 hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] flex flex-col overflow-hidden">
@@ -18,27 +19,33 @@ const { title, category, description, tags, status, gradient, demoUrl, features 
   <div class={`h-48 sm:h-56 w-full ${gradient} relative flex items-center justify-center p-6 overflow-hidden border-b border-border`}>
     <div class="absolute inset-0 bg-grid-pattern opacity-30"></div>
 
-    <!-- Stylized preview container -->
-    <div class="relative w-full max-w-sm rounded-xl bg-background/90 backdrop-blur-md border border-white/20 dark:border-white/10 p-4 shadow-2xl transition-transform duration-500 group-hover:scale-105 group-hover:-translate-y-1">
-      <div class="flex items-center gap-1.5 mb-3 border-b border-border pb-2.5">
-        <span class="w-2.5 h-2.5 rounded-full bg-red-400/80"></span>
-        <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
-        <span class="ml-2 text-[10px] font-mono text-muted truncate">
-          demo.{title.toLowerCase().replace(/[^a-z0-9]/g, '-')}.local
-        </span>
+    {image ? (
+      <div class="relative w-full h-full rounded-xl overflow-hidden border border-white/20 dark:border-white/10 shadow-2xl transition-transform duration-500 group-hover:scale-105 group-hover:-translate-y-1">
+        <img src={image} alt={title} class="w-full h-full object-cover object-top" />
       </div>
-      <div class="space-y-2">
-        <div class="h-3 bg-foreground/10 rounded w-3/4"></div>
-        <div class="h-2 bg-foreground/5 rounded w-full"></div>
-        <div class="h-2 bg-foreground/5 rounded w-5/6"></div>
+    ) : (
+      <!-- Stylized preview container -->
+      <div class="relative w-full max-w-sm rounded-xl bg-background/90 backdrop-blur-md border border-white/20 dark:border-white/10 p-4 shadow-2xl transition-transform duration-500 group-hover:scale-105 group-hover:-translate-y-1">
+        <div class="flex items-center gap-1.5 mb-3 border-b border-border pb-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-red-400/80"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+          <span class="ml-2 text-[10px] font-mono text-muted truncate">
+            demo.{title.toLowerCase().replace(/[^a-z0-9]/g, '-')}.local
+          </span>
+        </div>
+        <div class="space-y-2">
+          <div class="h-3 bg-foreground/10 rounded w-3/4"></div>
+          <div class="h-2 bg-foreground/5 rounded w-full"></div>
+          <div class="h-2 bg-foreground/5 rounded w-5/6"></div>
+        </div>
       </div>
-    </div>
+    )}
 
     <!-- Status pill -->
-    <div class="absolute top-4 right-4">
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-medium bg-background/80 backdrop-blur-md border border-border text-foreground shadow-sm">
-        <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+    <div class="absolute top-3.5 right-3.5 z-10">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-medium bg-slate-950/85 backdrop-blur-md border border-white/20 text-white shadow-lg">
+        <span class={`w-1.5 h-1.5 rounded-full ${status.toLowerCase().includes('live') ? 'bg-emerald-400 animate-pulse' : 'bg-cyan-400'}`}></span>
         {status}
       </span>
     </div>

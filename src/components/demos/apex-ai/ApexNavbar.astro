@@ -1,0 +1,96 @@
+---
+// Apex AI - Floating Island SaaS Navbar with Generous Spacing
+---
+
+<header class="sticky top-0 z-40 w-full pt-4 pb-3 transition-all duration-200">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="rounded-2xl border border-white/10 bg-[#070b16]/90 backdrop-blur-2xl px-5 py-3.5 sm:px-6 sm:py-4 flex items-center justify-between shadow-[0_10px_35px_rgba(0,0,0,0.5)]">
+      <!-- Brand Logo -->
+      <a href="/demos/apex-ai" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 via-blue-500 to-indigo-600 p-[1px] shadow-lg shadow-cyan-500/20 group-hover:shadow-cyan-500/40 transition-shadow">
+          <div class="w-full h-full bg-[#030712] rounded-[11px] flex items-center justify-center">
+            <svg class="w-5 h-5 text-cyan-400 group-hover:rotate-12 transition-transform duration-300" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L2 19.5h20L12 2zm0 4.2l6.5 11.3H5.5L12 6.2z"/>
+            </svg>
+          </div>
+        </div>
+        <div class="flex items-baseline gap-1.5">
+          <span class="text-lg font-extrabold tracking-tight text-white font-sans">
+            Apex<span class="text-cyan-400">.ai</span>
+          </span>
+          <span class="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800/40 hidden sm:inline">
+            v2.4
+          </span>
+        </div>
+      </a>
+
+      <!-- Navigation links -->
+      <nav class="hidden md:flex items-center gap-7 text-xs sm:text-sm font-medium text-slate-300">
+        <a href="#playground" class="hover:text-cyan-400 transition-colors flex items-center gap-1.5">
+          <span>Playground</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+        </a>
+        <a href="#features" class="hover:text-cyan-400 transition-colors">
+          Features
+        </a>
+        <a href="#pricing" class="hover:text-cyan-400 transition-colors">
+          Pricing
+        </a>
+        <a href="#faq" class="hover:text-cyan-400 transition-colors">
+          FAQ
+        </a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-3">
+        <a
+          href="#pricing"
+          class="hidden sm:inline-flex text-xs font-semibold text-slate-300 hover:text-white transition-colors px-3 py-2"
+        >
+          Sign In
+        </a>
+
+        <a
+          href="#playground"
+          class="relative inline-flex items-center justify-center p-0.5 overflow-hidden rounded-xl text-xs font-semibold group focus:outline-none"
+        >
+          <span class="absolute inset-0 bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-600 rounded-xl group-hover:opacity-90 transition-opacity"></span>
+          <span class="relative px-4 py-2 bg-[#070b16] rounded-[10px] text-white group-hover:bg-transparent transition-colors duration-200 flex items-center gap-1.5">
+            <span>Start Free Trial</span>
+            <span>&rarr;</span>
+          </span>
+        </a>
+
+        <!-- Mobile Hamburger Button -->
+        <button
+          type="button"
+          id="apex-mobile-toggle"
+          class="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5"
+          aria-label="Toggle mobile menu"
+        >
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer (Island Style) -->
+    <div id="apex-mobile-menu" class="hidden md:hidden mt-2 rounded-xl border border-white/10 bg-[#070b16]/95 backdrop-blur-2xl px-5 py-4 space-y-3 shadow-xl">
+      <a href="#playground" class="block text-sm font-medium text-slate-300 hover:text-cyan-400 py-1">Playground</a>
+      <a href="#features" class="block text-sm font-medium text-slate-300 hover:text-cyan-400 py-1">Features</a>
+      <a href="#pricing" class="block text-sm font-medium text-slate-300 hover:text-cyan-400 py-1">Pricing</a>
+      <a href="#faq" class="block text-sm font-medium text-slate-300 hover:text-cyan-400 py-1">FAQ</a>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  const toggle = document.getElementById("apex-mobile-toggle");
+  const menu = document.getElementById("apex-mobile-menu");
+  if (toggle && menu) {
+    toggle.addEventListener("click", () => {
+      menu.classList.toggle("hidden");
+    });
+  }
+</script>
