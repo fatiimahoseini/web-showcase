@@ -1,0 +1,101 @@
+---
+// Aura Objects - Minimalist Luxury Footer
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="pt-20 pb-28 bg-[#faf9f6] text-[#1c1a17]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8">
+    <!-- VIP Newsletter Invitation -->
+    <div class="pb-20 border-b border-stone-200/80 max-w-xl mx-auto text-center">
+      <span class="text-[10px] font-mono uppercase tracking-[0.3em] text-stone-500 mb-2 block">
+        Private Inquiries
+      </span>
+      <h3 class="text-2xl sm:text-3xl font-serif font-normal text-stone-900 tracking-tight mb-3">
+        The Collector&rsquo;s Circle
+      </h3>
+      <p class="text-xs text-stone-600 font-sans font-light mb-6">
+        Receive confidential early access to numbered archival releases, material discoveries, and bespoke commissions.
+      </p>
+
+      <form id="aura-newsletter-form" class="flex gap-2 max-w-md mx-auto">
+        <input
+          type="email"
+          required
+          id="aura-email-input"
+          placeholder="Enter your email address..."
+          class="flex-1 px-4 py-3 rounded-lg bg-white border border-stone-300 text-xs font-mono text-stone-900 placeholder-stone-400 focus:outline-none focus:border-stone-800 transition-colors shadow-sm"
+        />
+        <button
+          type="submit"
+          class="px-6 py-3 rounded-lg bg-[#1c1a17] hover:bg-[#2d2924] text-[#faf9f6] font-mono text-[10px] uppercase tracking-[0.2em] font-bold transition-colors shrink-0 shadow-sm"
+        >
+          Join
+        </button>
+      </form>
+      <div id="aura-newsletter-feedback" class="mt-3 text-xs font-mono text-emerald-800 hidden"></div>
+    </div>
+
+    <!-- Navigation Columns -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 py-14 border-b border-stone-200/80 text-xs font-mono uppercase tracking-[0.2em] text-stone-700">
+      <div>
+        <span class="text-stone-400 block mb-4 text-[10px]">Editions</span>
+        <ul class="space-y-2.5">
+          <li><a href="#editions" class="hover:text-stone-950 transition-colors">Vessels &amp; Stone</a></li>
+          <li><a href="#editions" class="hover:text-stone-950 transition-colors">Aromatics</a></li>
+          <li><a href="#editions" class="hover:text-stone-950 transition-colors">Lighting</a></li>
+          <li><a href="#editions" class="hover:text-stone-950 transition-colors">Textiles</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <span class="text-stone-400 block mb-4 text-[10px]">Concierge</span>
+        <ul class="space-y-2.5">
+          <li><a href="mailto:fatiimahoseini@gmail.com" class="hover:text-stone-950 transition-colors">White-Glove Delivery</a></li>
+          <li><a href="#bespoke" class="hover:text-stone-950 transition-colors">Bespoke Commissions</a></li>
+          <li><a href="mailto:fatiimahoseini@gmail.com" class="hover:text-stone-950 transition-colors">Care &amp; Restoration</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <span class="text-stone-400 block mb-4 text-[10px]">Connect</span>
+        <ul class="space-y-2.5">
+          <li><a href="mailto:fatiimahoseini@gmail.com" class="hover:text-stone-950 transition-colors">Direct Inquiries</a></li>
+          <li><a href="https://www.linkedin.com/in/fatiimahoseini/" target="_blank" rel="noopener noreferrer" class="hover:text-stone-950 transition-colors">LinkedIn</a></li>
+          <li><a href="https://github.com/fatiimahoseini" target="_blank" rel="noopener noreferrer" class="hover:text-stone-950 transition-colors">GitHub</a></li>
+          <li><a href="/" class="hover:text-stone-950 transition-colors">Showcase Home</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <span class="text-stone-400 block mb-4 text-[10px]">Studio &bull; Location</span>
+        <p class="text-stone-600 leading-relaxed font-light text-[11px] normal-case font-sans">
+          Aura Objects Design Lab.<br />
+          Available for commercial licensing &amp; bespoke luxury web commissions worldwide.
+        </p>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono uppercase tracking-widest text-stone-500">
+      <p>&copy; {currentYear} Aura Objects Inc. Concept &amp; Code by Fatima Hosseini.</p>
+      <p class="text-stone-700">
+        100% Static &bull; WooCommerce / Shopify Ready Architecture
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script is:inline>
+  const nForm = document.getElementById("aura-newsletter-form");
+  const nFeedback = document.getElementById("aura-newsletter-feedback");
+  const nEmail = document.getElementById("aura-email-input");
+
+  if (nForm && nFeedback && nEmail) {
+    nForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      nFeedback.classList.remove("hidden");
+      nFeedback.textContent = `✓ ${nEmail.value} welcomed to the Collector's Circle.`;
+      nEmail.value = "";
+    });
+  }
+</script>

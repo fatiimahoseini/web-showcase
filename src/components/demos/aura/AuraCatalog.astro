@@ -1,0 +1,185 @@
+---
+// Aura Objects - Curated Editorial Product Catalog with Real Photography & Interactive Filtering
+const items = [
+  {
+    title: "The Sculptural Vessel No. 04",
+    category: "Stone",
+    filter: "stone",
+    price: "$280.00",
+    material: "Solid Hand-Carved Mineral Stone",
+    edition: "Numbered &bull; Series 2025",
+    image: "/images/demos/aura/hero-vessel.jpg"
+  },
+  {
+    title: "The Monolith Scent Diffuser",
+    category: "Aromatics",
+    filter: "scent",
+    price: "$195.00",
+    material: "Porous Ceramic & Cast Bronze Oil Dish",
+    edition: "Edition of 300 Pieces",
+    image: "/images/demos/aura/monolith-diffuser.jpg"
+  },
+  {
+    title: "Tivoli Travertine Bookends",
+    category: "Stone",
+    filter: "stone",
+    price: "$220.00",
+    material: "Solid Honed Roman Travertine",
+    edition: "Pair &bull; 6.2kg Combined",
+    image: "/images/demos/aura/travertine-bookends.jpg"
+  },
+  {
+    title: "Belgian Raw Linen Blanket",
+    category: "Textiles",
+    filter: "textiles",
+    price: "$175.00",
+    material: "100% Organic Unbleached Flax Linen",
+    edition: "Natural Oat Hue",
+    image: "/images/demos/aura/linen-throw.jpg"
+  },
+  {
+    title: "Alabaster Eclipse Table Lamp",
+    category: "Lighting",
+    filter: "lighting",
+    price: "$440.00",
+    material: "Volterra Alabaster & Ambient LED",
+    edition: "Touch-Sensitive Dimmer",
+    image: "/images/demos/aura/eclipse-lamp.jpg"
+  },
+  {
+    title: "Hand-Honed Travertine Basin",
+    category: "Stone",
+    filter: "stone",
+    price: "$310.00",
+    material: "Monolithic Chiseled Stone",
+    edition: "Sculpted Bowl &bull; 40cm",
+    image: "/images/demos/aura/stone-bowl.jpg"
+  }
+];
+---
+
+<section id="lookbook" class="py-24 max-w-7xl mx-auto px-4 sm:px-8 border-b border-stone-200/80">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+    <div>
+      <span class="text-[10px] font-mono uppercase tracking-[0.3em] text-stone-500 mb-2 block">
+        Curated Editions &bull; Permanent Collection
+      </span>
+      <h2 class="text-3xl sm:text-5xl font-serif font-normal text-[#1c1a17] tracking-tight leading-tight">
+        Objects of <span class="italic text-stone-500">Tactile Calm</span>.
+      </h2>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div class="flex items-center gap-2 flex-wrap" id="catalog-filters">
+      <button
+        type="button"
+        class="cat-filter-btn active px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all bg-stone-900 text-white shadow-sm"
+        data-filter="all"
+      >
+        All Editions (6)
+      </button>
+      <button
+        type="button"
+        class="cat-filter-btn px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all bg-white text-stone-600 hover:text-stone-900 border border-stone-200"
+        data-filter="stone"
+      >
+        Stone
+      </button>
+      <button
+        type="button"
+        class="cat-filter-btn px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all bg-white text-stone-600 hover:text-stone-900 border border-stone-200"
+        data-filter="lighting"
+      >
+        Lighting
+      </button>
+      <button
+        type="button"
+        class="cat-filter-btn px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all bg-white text-stone-600 hover:text-stone-900 border border-stone-200"
+        data-filter="textiles"
+      >
+        Textiles
+      </button>
+    </div>
+  </div>
+
+  <!-- Product Grid -->
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
+    {items.map((item) => (
+      <div class="catalog-item group flex flex-col justify-between" data-category={item.filter}>
+        <div>
+          <!-- Real Photography Visual Image Container -->
+          <div class="aspect-[4/5] rounded-2xl bg-stone-100 border border-stone-200/90 overflow-hidden relative mb-5 shadow-sm">
+            <img
+              src={item.image}
+              alt={item.title}
+              class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+            />
+
+            <!-- Subtle Gradient Vignette -->
+            <div class="absolute inset-0 bg-gradient-to-t from-stone-950/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+
+            <!-- Quick Add Overlay Button -->
+            <button
+              type="button"
+              class="quick-add-btn absolute inset-x-4 bottom-4 py-3.5 rounded-xl bg-[#1c1a17]/95 hover:bg-[#1c1a17] text-[#faf9f6] font-mono text-[10px] uppercase tracking-[0.25em] font-bold opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-xl translate-y-2 group-hover:translate-y-0"
+            >
+              + Add to Bag &bull; {item.price}
+            </button>
+          </div>
+
+          <div class="text-[10px] font-mono uppercase tracking-[0.25em] text-stone-400 mb-1">
+            {item.category}
+          </div>
+
+          <h3 class="text-lg font-serif font-bold text-stone-900 tracking-wide mb-1 group-hover:text-stone-600 transition-colors">
+            {item.title}
+          </h3>
+
+          <p class="text-xs text-stone-600 font-sans font-light mb-3">
+            {item.material}
+          </p>
+        </div>
+
+        <div class="pt-3 border-t border-stone-200/80 flex items-center justify-between text-xs font-mono">
+          <span class="font-bold text-stone-900">{item.price}</span>
+          <span class="text-stone-400 text-[10px]" set:html={item.edition}></span>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script is:inline>
+  const quickAddBtns = document.querySelectorAll(".quick-add-btn");
+  quickAddBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.dispatchEvent(new CustomEvent("open-aura-cart"));
+    });
+  });
+
+  const catBtns = document.querySelectorAll(".cat-filter-btn");
+  const catalogItems = document.querySelectorAll(".catalog-item");
+
+  catBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      catBtns.forEach((b) => {
+        b.classList.remove("active", "bg-stone-900", "text-white");
+        b.classList.add("bg-white", "text-stone-600", "border", "border-stone-200");
+      });
+
+      btn.classList.add("active", "bg-stone-900", "text-white");
+      btn.classList.remove("bg-white", "text-stone-600", "border", "border-stone-200");
+
+      const filter = btn.getAttribute("data-filter");
+
+      catalogItems.forEach((item) => {
+        const cat = item.getAttribute("data-category");
+        if (filter === "all" || cat === filter) {
+          item.classList.remove("hidden");
+        } else {
+          item.classList.add("hidden");
+        }
+      });
+    });
+  });
+</script>

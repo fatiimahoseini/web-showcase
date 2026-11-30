@@ -1,0 +1,121 @@
+---
+// Aura Objects - Interactive Spatial Sanctuary & Interior Staging Lookbook
+---
+
+<section id="sanctuary" class="py-24 max-w-7xl mx-auto px-4 sm:px-8 border-b border-stone-200/80">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+    <div>
+      <span class="text-[10px] font-mono uppercase tracking-[0.3em] text-stone-500 mb-2 block">
+        Living Sanctuaries &bull; Lookbook
+      </span>
+      <h2 class="text-3xl sm:text-5xl font-serif font-normal text-[#1c1a17] tracking-tight leading-tight">
+        Spaces of <span class="italic text-stone-500">Unspoken Calm</span>.
+      </h2>
+    </div>
+
+    <p class="text-xs sm:text-sm text-stone-600 font-sans font-light max-w-md leading-relaxed">
+      Explore our pieces staged inside contemporary architectural residences. Hover over the numbered markers to discover materials and editions.
+    </p>
+  </div>
+
+  <!-- Interactive Staged Room Canvas -->
+  <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-3xl overflow-hidden shadow-2xl border border-stone-200 group">
+    <!-- Real Architectural Interior Photo -->
+    <img
+      src="/images/demos/aura/interior-sanctuary.jpg"
+      alt="Aura Objects staged inside a serene architectural living space"
+      class="w-full h-full object-cover object-center transition-transform duration-1000 group-hover:scale-[1.02]"
+    />
+
+    <!-- Subtle Vignette Overlay -->
+    <div class="absolute inset-0 bg-stone-950/20 pointer-events-none"></div>
+
+    <!-- INTERACTIVE HOTSPOTS -->
+    <!-- Hotspot 1: Sculptural Vessel (Center Table) -->
+    <div class="absolute top-[52%] left-[48%] -translate-x-1/2 -translate-y-1/2 z-20 group/spot">
+      <button
+        type="button"
+        class="w-8 h-8 rounded-full bg-white/90 backdrop-blur-md border border-stone-300 text-stone-900 font-serif font-bold text-xs flex items-center justify-center shadow-lg transition-transform duration-300 hover:scale-125"
+        aria-label="View The Sculptural Vessel"
+      >
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+        <span class="relative">01</span>
+      </button>
+
+      <!-- Tooltip Card -->
+      <div class="absolute bottom-11 left-1/2 -translate-x-1/2 w-56 p-3.5 rounded-xl bg-white/95 backdrop-blur-md border border-stone-200 shadow-2xl opacity-0 group-hover/spot:opacity-100 pointer-events-none group-hover/spot:pointer-events-auto transition-all duration-300 translate-y-2 group-hover/spot:translate-y-0 text-stone-900">
+        <div class="text-[9px] font-mono uppercase tracking-widest text-stone-400">01 &bull; Permanent Collection</div>
+        <div class="text-xs font-serif font-bold mt-0.5">The Sculptural Vessel No. 04</div>
+        <div class="text-xs font-mono font-medium text-stone-800 mt-1">$280.00 USD</div>
+        <button
+          type="button"
+          class="hotspot-add-btn mt-2 w-full py-1.5 rounded-lg bg-stone-900 text-white font-mono text-[9px] uppercase tracking-wider font-bold hover:bg-stone-800 transition-colors"
+        >
+          Add to Bag
+        </button>
+      </div>
+    </div>
+
+    <!-- Hotspot 2: Eclipse Lamp (Side Shelf) -->
+    <div class="absolute top-[38%] left-[28%] -translate-x-1/2 -translate-y-1/2 z-20 group/spot">
+      <button
+        type="button"
+        class="w-8 h-8 rounded-full bg-white/90 backdrop-blur-md border border-stone-300 text-stone-900 font-serif font-bold text-xs flex items-center justify-center shadow-lg transition-transform duration-300 hover:scale-125"
+        aria-label="View Alabaster Eclipse Lamp"
+      >
+        <span class="relative">02</span>
+      </button>
+
+      <!-- Tooltip Card -->
+      <div class="absolute bottom-11 left-1/2 -translate-x-1/2 w-56 p-3.5 rounded-xl bg-white/95 backdrop-blur-md border border-stone-200 shadow-2xl opacity-0 group-hover/spot:opacity-100 pointer-events-none group-hover/spot:pointer-events-auto transition-all duration-300 translate-y-2 group-hover/spot:translate-y-0 text-stone-900">
+        <div class="text-[9px] font-mono uppercase tracking-widest text-stone-400">02 &bull; Ambient Lighting</div>
+        <div class="text-xs font-serif font-bold mt-0.5">Alabaster Eclipse Table Lamp</div>
+        <div class="text-xs font-mono font-medium text-stone-800 mt-1">$440.00 USD</div>
+        <button
+          type="button"
+          class="hotspot-add-btn mt-2 w-full py-1.5 rounded-lg bg-stone-900 text-white font-mono text-[9px] uppercase tracking-wider font-bold hover:bg-stone-800 transition-colors"
+        >
+          Add to Bag
+        </button>
+      </div>
+    </div>
+
+    <!-- Hotspot 3: Linen Throw (Lounge Chair) -->
+    <div class="absolute top-[68%] left-[72%] -translate-x-1/2 -translate-y-1/2 z-20 group/spot">
+      <button
+        type="button"
+        class="w-8 h-8 rounded-full bg-white/90 backdrop-blur-md border border-stone-300 text-stone-900 font-serif font-bold text-xs flex items-center justify-center shadow-lg transition-transform duration-300 hover:scale-125"
+        aria-label="View Belgian Raw Linen Blanket"
+      >
+        <span class="relative">03</span>
+      </button>
+
+      <!-- Tooltip Card -->
+      <div class="absolute bottom-11 left-1/2 -translate-x-1/2 w-56 p-3.5 rounded-xl bg-white/95 backdrop-blur-md border border-stone-200 shadow-2xl opacity-0 group-hover/spot:opacity-100 pointer-events-none group-hover/spot:pointer-events-auto transition-all duration-300 translate-y-2 group-hover/spot:translate-y-0 text-stone-900">
+        <div class="text-[9px] font-mono uppercase tracking-widest text-stone-400">03 &bull; Natural Textiles</div>
+        <div class="text-xs font-serif font-bold mt-0.5">Belgian Raw Linen Blanket</div>
+        <div class="text-xs font-mono font-medium text-stone-800 mt-1">$175.00 USD</div>
+        <button
+          type="button"
+          class="hotspot-add-btn mt-2 w-full py-1.5 rounded-lg bg-stone-900 text-white font-mono text-[9px] uppercase tracking-wider font-bold hover:bg-stone-800 transition-colors"
+        >
+          Add to Bag
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Location Pill -->
+    <div class="absolute bottom-6 left-6 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur-md text-stone-800 font-mono text-[11px] uppercase tracking-widest shadow-sm">
+      <span>Location: Residence K &bull; Stockholm Archipelago</span>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  const spotAddBtns = document.querySelectorAll(".hotspot-add-btn");
+  spotAddBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.dispatchEvent(new CustomEvent("open-aura-cart"));
+    });
+  });
+</script>

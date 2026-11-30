@@ -34,17 +34,19 @@ const demos = [
     image: "/images/demos/kroma-studio.png"
   },
   {
-    title: "Aura Objects — Minimalist Commerce",
-    category: "Luxury E-Commerce & Storefront",
-    description: "An elevated lifestyle shopping experience with a slide-over cart drawer simulation, instant colorway toggling, and frictionless checkout flow.",
+    title: "AURA Objects — Minimalist Luxury Commerce",
+    category: "Quiet Luxury & E-Commerce",
+    description: "An editorial, nude-toned luxury e-commerce experience featuring an interactive slide-over cart drawer, instant geological material swatcher, and bespoke WooCommerce/Shopify architecture.",
     features: [
-      "Slide-over mini-cart drawer interaction",
-      "Instant variant switcher without page reloads",
-      "Mobile-first checkout optimization",
+      "Interactive slide-over cart drawer with live subtotal calculation",
+      "Instant raw stone material swatcher in hero",
+      "Refined editorial typography & curated lookbook",
     ],
-    tags: ["WooCommerce UI", "Shopify Concept", "Conversion UX"],
-    status: "Interactive Demo #3",
-    gradient: "bg-gradient-to-br from-indigo-600/20 via-blue-600/15 to-transparent",
+    tags: ["Quiet Luxury", "WooCommerce Ready", "Cart Drawer", "Editorial UX"],
+    status: "Live Interactive Demo",
+    gradient: "bg-gradient-to-br from-stone-400/25 via-amber-200/20 to-stone-500/15",
+    demoUrl: "/demos/aura-objects",
+    image: "/images/demos/aura-objects.png"
   },
 ];
 
@@ -180,7 +182,7 @@ const steps = [
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <div class="max-w-xl">
-          <p class="text-xs font-mono uppercase tracking-widest text-primary-500 font-semibold mb-2">
+          <p class="text-xs font-mono uppercase tracking-widest text-primary font-semibold mb-2">
             Selected Concepts
           </p>
           <h2 class="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight leading-[1.3]">
@@ -210,7 +212,7 @@ const steps = [
   <section id="services" class="py-20 border-t border-border relative">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="max-w-xl mb-12">
-        <p class="text-xs font-mono uppercase tracking-widest text-primary-500 font-semibold mb-2">
+        <p class="text-xs font-mono uppercase tracking-widest text-primary font-semibold mb-2">
           Capabilities
         </p>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight leading-[1.3]">
@@ -225,7 +227,7 @@ const steps = [
         {services.map((service) => (
           <div class="p-8 rounded-2xl border border-border bg-surface hover:border-borderHover transition-all duration-300 hover:shadow-lg flex flex-col justify-between group">
             <div>
-              <div class="w-12 h-12 rounded-xl bg-primary-500/10 text-primary-500 border border-primary-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <div class="w-12 h-12 rounded-xl bg-indigo-500/10 dark:bg-indigo-500/20 text-primary border border-indigo-500/20 dark:border-indigo-500/30 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                 <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" set:html={service.icon}></svg>
               </div>
 
@@ -255,7 +257,7 @@ const steps = [
   <section id="process" class="py-20 border-t border-border bg-surface/30">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="max-w-xl mb-14 text-center mx-auto">
-        <p class="text-xs font-mono uppercase tracking-widest text-primary-500 font-semibold mb-2">
+        <p class="text-xs font-mono uppercase tracking-widest text-primary font-semibold mb-2">
           How We Work Together
         </p>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight leading-[1.3]">
@@ -269,7 +271,7 @@ const steps = [
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {steps.map((step) => (
           <div class="p-6 rounded-2xl border border-border bg-surface relative flex flex-col">
-            <span class="text-4xl font-extrabold font-mono text-primary-500/20 mb-4">
+            <span class="text-4xl font-extrabold font-mono text-indigo-500/25 dark:text-indigo-400/30 mb-4">
               {step.num}
             </span>
             <h3 class="text-lg font-bold text-foreground mb-2">
@@ -288,7 +290,7 @@ const steps = [
   <section id="showcase" class="py-20 border-t border-border">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="max-w-xl mb-12">
-        <p class="text-xs font-mono uppercase tracking-widest text-primary-500 font-semibold mb-2">
+        <p class="text-xs font-mono uppercase tracking-widest text-primary font-semibold mb-2">
           Visual Catalog
         </p>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight leading-[1.3]">
@@ -309,7 +311,7 @@ const steps = [
               <div class="w-full max-w-xs rounded-lg bg-background/95 border border-border shadow-xl p-4 transition-transform duration-500 group-hover:scale-105">
                 <div class="flex items-center justify-between border-b border-border pb-2 mb-3">
                   <span class="text-xs font-bold text-foreground truncate">{item.client}</span>
-                  <span class="text-[10px] font-mono text-primary-500">Live Case</span>
+                  <span class="text-[10px] font-mono text-primary">Live Case</span>
                 </div>
                 <div class="space-y-1.5">
                   <div class="h-2.5 bg-foreground/15 rounded w-4/5"></div>
@@ -322,7 +324,7 @@ const steps = [
             <div class="p-6">
               <div class="flex items-center justify-between mb-1">
                 <span class="text-xs font-mono text-muted">{item.type}</span>
-                <span class="text-xs font-semibold text-primary-500">{item.client}</span>
+                <span class="text-xs font-semibold text-primary">{item.client}</span>
               </div>
               <h3 class="text-lg font-bold text-foreground">
                 {item.title}

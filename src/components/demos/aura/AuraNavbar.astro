@@ -1,0 +1,93 @@
+---
+// Aura Objects - Editorial Quiet Luxury Navbar
+---
+
+<header class="sticky top-0 z-40 w-full bg-[#faf9f6]/90 backdrop-blur-md border-b border-stone-200/80 transition-colors duration-200">
+  <!-- Minimalist Top Bar -->
+  <div class="py-2 px-4 bg-[#f4f1ea] border-b border-stone-200/60 text-center">
+    <p class="text-[10px] font-mono uppercase tracking-[0.25em] text-stone-600">
+      Complimentary Insured Courier &bull; Bespoke Packaging On All Editions
+    </p>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
+    <!-- Left Navigation -->
+    <nav class="hidden lg:flex items-center gap-7 text-xs font-mono uppercase tracking-[0.2em] text-stone-700">
+      <a href="#editions" class="hover:text-stone-950 transition-colors">
+        Editions
+      </a>
+      <a href="#sanctuary" class="hover:text-stone-950 transition-colors">
+        Sanctuary
+      </a>
+      <a href="#bespoke" class="hover:text-stone-950 transition-colors">
+        Bespoke
+      </a>
+      <a href="#craft" class="hover:text-stone-950 transition-colors">
+        The Craft
+      </a>
+    </nav>
+
+    <!-- Center Brand Logo -->
+    <a href="/demos/aura-objects" class="flex flex-col items-center group">
+      <span class="text-2xl sm:text-3xl font-serif tracking-[0.3em] font-normal text-[#1c1a17] uppercase">
+        A U R A
+      </span>
+      <span class="text-[9px] font-mono uppercase tracking-[0.35em] text-stone-500 mt-0.5">
+        Objects &bull; Copenhagen
+      </span>
+    </a>
+
+    <!-- Right Actions -->
+    <div class="flex items-center gap-6 text-xs font-mono uppercase tracking-[0.2em] text-stone-700">
+      <span class="hidden sm:inline text-stone-400">USD ($)</span>
+
+      <!-- Bag Trigger Button -->
+      <button
+        type="button"
+        id="nav-cart-btn"
+        class="flex items-center gap-2 hover:text-stone-950 transition-colors group cursor-pointer"
+        aria-label="Open shopping bag"
+      >
+        <span class="w-1.5 h-1.5 rounded-full bg-stone-900 group-hover:scale-125 transition-transform"></span>
+        <span id="nav-cart-count" class="font-bold">Bag (1)</span>
+      </button>
+
+      <!-- Mobile Menu Button -->
+      <button
+        type="button"
+        id="aura-mobile-toggle"
+        class="lg:hidden p-1 text-stone-800"
+        aria-label="Toggle mobile menu"
+      >
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown -->
+  <div id="aura-mobile-menu" class="hidden lg:hidden border-b border-stone-200 bg-[#faf9f6] px-6 py-4 space-y-3 font-mono text-xs uppercase tracking-[0.2em] text-stone-800">
+    <a href="#editions" class="block py-1 hover:text-stone-950">Editions</a>
+    <a href="#sanctuary" class="block py-1 hover:text-stone-950">Sanctuary</a>
+    <a href="#bespoke" class="block py-1 hover:text-stone-950">Bespoke Atelier</a>
+    <a href="#craft" class="block py-1 hover:text-stone-950">The Craft</a>
+  </div>
+</header>
+
+<script is:inline>
+  const cartBtn = document.getElementById("nav-cart-btn");
+  if (cartBtn) {
+    cartBtn.addEventListener("click", () => {
+      document.dispatchEvent(new CustomEvent("open-aura-cart"));
+    });
+  }
+
+  const mobileToggle = document.getElementById("aura-mobile-toggle");
+  const mobileMenu = document.getElementById("aura-mobile-menu");
+  if (mobileToggle && mobileMenu) {
+    mobileToggle.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+  }
+</script>
