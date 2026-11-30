@@ -12,16 +12,10 @@ export default {
         borderHover: 'var(--color-border-hover)',
         foreground: 'var(--color-foreground)',
         muted: 'var(--color-muted)',
-        primary: {
-          DEFAULT: 'var(--color-primary)',
-          hover: 'var(--color-primary-hover)',
-          light: 'var(--color-primary-light)',
-          500: 'var(--color-primary)',
-          600: 'var(--color-primary-hover)',
-        },
-        accent: {
-          DEFAULT: 'var(--color-accent)',
-        },
+        primary: 'var(--color-primary)',
+        primaryHover: 'var(--color-primary-hover)',
+        primaryLight: 'var(--color-primary-light)',
+        accent: 'var(--color-accent)',
       },
       fontFamily: {
         sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],

@@ -1,0 +1,91 @@
+---
+// KROMA Studio - Playful Chunky Services Bento Grid
+const services = [
+  {
+    num: "01",
+    title: "Brand Identity & Art Direction",
+    desc: "Complete visual identities crafted to stand out on crowded feeds: memorable logo marks, cohesive color palettes, typography hierarchy, and brand guidebooks.",
+    color: "bg-[#fff1f2] border-[#fecdd3] text-stone-900",
+    pillColor: "bg-rose-200 text-rose-900",
+    icon: "🎨",
+    deliverables: ["Logo System & Marks", "Typography & Color", "Brand Guidelines", "Social Assets"]
+  },
+  {
+    num: "02",
+    title: "Bespoke WordPress & WooCommerce",
+    desc: "High-performance WordPress websites built without heavy, sluggish page builders. Clean editorial layouts, intuitive client management, and lightning speed.",
+    color: "bg-[#fffbeb] border-[#fde68a] text-stone-900",
+    pillColor: "bg-amber-200 text-amber-900",
+    icon: "⚡",
+    deliverables: ["Custom WordPress Theme", "WooCommerce Storefront", "100/100 Core Web Vitals", "Video Walkthrough"]
+  },
+  {
+    num: "03",
+    title: "Figma to Pixel-Perfect Frontend",
+    desc: "Transforming your approved Figma artboards into ultra-fast, responsive web interfaces using Astro, Tailwind CSS, and lightweight modern JavaScript.",
+    color: "bg-[#faf5ff] border-[#e9d5ff] text-stone-900",
+    pillColor: "bg-purple-200 text-purple-900",
+    icon: "📐",
+    deliverables: ["1:1 Visual Fidelity", "Fluid Responsiveness", "Micro-Interactions", "SEO Structured Data"]
+  },
+  {
+    num: "04",
+    title: "Interactive Web & Creative Direction",
+    desc: "Playful animations, tactile hover effects, interactive calculators, and immersive digital narratives designed to turn passive visitors into loyal advocates.",
+    color: "bg-[#ecfdf5] border-[#a7f3d0] text-stone-900",
+    pillColor: "bg-emerald-200 text-emerald-900",
+    icon: "✨",
+    deliverables: ["Interactive Calculators", "Subtle Scroll Motion", "Editorial Storytelling", "Conversion UX"]
+  }
+];
+---
+
+<section id="services" class="py-24 max-w-6xl mx-auto px-4 sm:px-6">
+  <div class="max-w-2xl mb-14">
+    <span class="text-xs font-mono font-bold uppercase tracking-widest text-rose-500 mb-2 block">
+      Our Superpowers
+    </span>
+    <h2 class="text-3xl sm:text-5xl font-black text-stone-900 tracking-tight leading-tight font-sans">
+      How we help brands <span class="font-serif italic font-normal text-rose-500">shine brighter</span>.
+    </h2>
+    <p class="mt-4 text-base text-stone-600 font-medium leading-relaxed">
+      No cookie-cutter templates, no mysterious handoffs. Direct collaboration with a dedicated designer-developer.
+    </p>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-6">
+    {services.map((s) => (
+      <div class={`rounded-[36px] border-2 p-8 sm:p-10 ${s.color} flex flex-col justify-between hover:shadow-xl hover:-translate-y-1 transition-all duration-300`}>
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="text-4xl">{s.icon}</span>
+            <span class="text-2xl font-black font-mono text-stone-400">
+              {s.num}
+            </span>
+          </div>
+
+          <h3 class="text-2xl font-black text-stone-900 mb-3 tracking-tight font-sans">
+            {s.title}
+          </h3>
+
+          <p class="text-sm text-stone-700 leading-relaxed font-medium mb-6">
+            {s.desc}
+          </p>
+        </div>
+
+        <div class="pt-6 border-t border-stone-900/10">
+          <span class="text-xs font-mono font-bold uppercase text-stone-500 mb-3 block">
+            What You Get:
+          </span>
+          <div class="flex flex-wrap gap-2">
+            {s.deliverables.map((d) => (
+              <span class={`px-3 py-1 rounded-full text-[11px] font-bold font-mono ${s.pillColor}`}>
+                {d}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

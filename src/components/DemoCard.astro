@@ -81,28 +81,34 @@ const { title, category, description, tags, status, gradient, demoUrl, features,
       </div>
     </div>
 
-    <div class="mt-6 pt-5 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="mt-6 pt-5 border-t border-border flex flex-col gap-3.5">
+      <!-- Tags on top -->
       <div class="flex flex-wrap gap-1.5">
         {tags.map((tag) => (
-          <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-surfaceHover border border-border text-muted">
+          <span class="text-[10.5px] font-mono px-2 py-0.5 rounded-md bg-surfaceHover border border-border text-muted">
             {tag}
           </span>
         ))}
       </div>
 
-      {demoUrl ? (
-        <a
-          href={demoUrl}
-          class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-primary-hover group-hover:translate-x-1 transition-all"
-        >
-          <span>Launch Demo</span>
-          <span>&rarr;</span>
-        </a>
-      ) : (
-        <span class="text-xs text-muted font-mono italic">
-          Design Stage &bull; Phase 1
-        </span>
-      )}
+      <!-- Action Button underneath (Full width & perfectly aligned across cards) -->
+      <div>
+        {demoUrl ? (
+          <a
+            href={demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-blue-600 dark:bg-blue-500 hover:bg-blue-700 dark:hover:bg-blue-400 text-white shadow-md shadow-blue-600/25 dark:shadow-blue-500/20 hover:shadow-lg hover:shadow-blue-600/35 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 transition-all flex items-center justify-center gap-2 group/btn"
+          >
+            <span>Launch Live Demo</span>
+            <span class="group-hover/btn:translate-x-1 transition-transform">&rarr;</span>
+          </a>
+        ) : (
+          <div class="w-full py-2.5 px-4 rounded-xl text-xs text-center text-muted font-mono bg-surfaceHover/70 border border-border">
+            Phase 1 &bull; Design In Progress
+          </div>
+        )}
+      </div>
     </div>
   </div>
 </div>

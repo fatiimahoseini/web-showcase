@@ -1,0 +1,69 @@
+---
+import KromaNavbar from "../../components/demos/kroma/KromaNavbar.astro";
+import KromaHero from "../../components/demos/kroma/KromaHero.astro";
+import KromaMarquee from "../../components/demos/kroma/KromaMarquee.astro";
+import KromaProjects from "../../components/demos/kroma/KromaProjects.astro";
+import KromaServices from "../../components/demos/kroma/KromaServices.astro";
+import KromaEstimator from "../../components/demos/kroma/KromaEstimator.astro";
+import KromaFooter from "../../components/demos/kroma/KromaFooter.astro";
+import DemoFloatingBar from "../../components/demos/apex-ai/DemoFloatingBar.astro";
+import "../../styles/global.css";
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KROMA Studio — Creative Brand & Digital Experience | Demo by Fatima Hosseini</title>
+    <meta
+      name="description"
+      content="A playful, artistic, and colorful creative agency portfolio showcasing bespoke brand identity, interactive editorial layouts, and high-performance WordPress web development."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="KROMA Studio — Creative Brand & Digital Experience" />
+    <meta
+      property="og:description"
+      content="Interactive artistic studio concept engineered by Fatima Hosseini with Astro & Tailwind CSS."
+    />
+    <meta property="og:type" content="website" />
+
+    <style is:global>
+      ::selection {
+        background: #fecdd3;
+        color: #9f1239;
+      }
+    </style>
+  </head>
+
+  <body class="bg-[#faf8f5] text-stone-900 font-sans min-h-screen relative antialiased selection:bg-rose-200 selection:text-rose-900">
+    <!-- Kroma Navbar -->
+    <KromaNavbar />
+
+    <!-- Main Content -->
+    <main>
+      <!-- Hero with Live Palette Switcher & Spinning Badge -->
+      <KromaHero />
+
+      <!-- Infinite Marquee Ribbon -->
+      <KromaMarquee />
+
+      <!-- Curated Projects with Filter and Modal -->
+      <KromaProjects />
+
+      <!-- Chunky Services Bento Grid -->
+      <KromaServices />
+
+      <!-- Interactive Project Scope & Budget Estimator -->
+      <KromaEstimator />
+    </main>
+
+    <!-- Footer -->
+    <KromaFooter />
+
+    <!-- Floating Connection Bar to Fatima -->
+    <!-- <DemoFloatingBar templateName="KROMA Creative Studio (Concept #2)" /> -->
+  </body>
+</html>

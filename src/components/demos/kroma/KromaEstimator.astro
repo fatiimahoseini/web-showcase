@@ -1,0 +1,234 @@
+---
+// KROMA Studio - Interactive Project Scope & Budget Estimator
+---
+
+<section id="estimator" class="py-24 bg-stone-900 text-stone-100 rounded-[48px] max-w-6xl mx-auto px-6 sm:px-12 my-12 relative overflow-hidden shadow-2xl">
+  <!-- Playful background glow -->
+  <div class="absolute top-0 right-0 w-96 h-96 bg-rose-500/15 rounded-full blur-[130px] pointer-events-none"></div>
+  <div class="absolute bottom-0 left-0 w-96 h-96 bg-amber-500/15 rounded-full blur-[130px] pointer-events-none"></div>
+
+  <div class="relative max-w-4xl mx-auto">
+    <div class="text-center max-w-xl mx-auto mb-14">
+      <span class="text-xs font-mono font-bold uppercase tracking-widest text-amber-400 mb-2 block">
+        Interactive Scope Estimator
+      </span>
+      <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight font-sans">
+        Let's calculate your <span class="font-serif italic font-normal text-rose-400">dream project</span>.
+      </h2>
+      <p class="mt-4 text-sm sm:text-base text-stone-300 font-medium leading-relaxed">
+        Select your project parameters to get an instant estimated timeline and investment guide.
+      </p>
+    </div>
+
+    <!-- Estimator Controls Grid -->
+    <div class="grid lg:grid-cols-5 gap-8 items-start">
+      <!-- Options Column (Left 3 cols) -->
+      <div class="lg:col-span-3 space-y-8">
+        <!-- Parameter 1: Project Type -->
+        <div>
+          <label class="text-xs font-mono font-bold uppercase tracking-wider text-stone-400 mb-3 block">
+            1. What do you need built?
+          </label>
+          <div class="grid sm:grid-cols-2 gap-3" id="service-options">
+            <button
+              type="button"
+              class="estimator-btn active p-4 rounded-2xl bg-white/10 hover:bg-white/15 border-2 border-rose-400 text-left transition-all"
+              data-service="web"
+              data-base-price="2200"
+              data-base-weeks="3"
+            >
+              <div class="text-xl mb-1">⚡</div>
+              <div class="text-sm font-bold text-white">Custom WordPress Web</div>
+              <div class="text-[11px] text-stone-400 font-mono">Clean, fast &amp; editable</div>
+            </button>
+
+            <button
+              type="button"
+              class="estimator-btn p-4 rounded-2xl bg-white/5 hover:bg-white/15 border-2 border-transparent text-left transition-all"
+              data-service="brand"
+              data-base-price="1600"
+              data-base-weeks="2"
+            >
+              <div class="text-xl mb-1">🎨</div>
+              <div class="text-sm font-bold text-white">Brand &amp; Identity Suite</div>
+              <div class="text-[11px] text-stone-400 font-mono">Logo, guidelines &amp; typography</div>
+            </button>
+
+            <button
+              type="button"
+              class="estimator-btn p-4 rounded-2xl bg-white/5 hover:bg-white/15 border-2 border-transparent text-left transition-all"
+              data-service="full"
+              data-base-price="3400"
+              data-base-weeks="5"
+            >
+              <div class="text-xl mb-1">🚀</div>
+              <div class="text-sm font-bold text-white">Full Brand + Web Launch</div>
+              <div class="text-[11px] text-stone-400 font-mono">Complete turnkey presence</div>
+            </button>
+
+            <button
+              type="button"
+              class="estimator-btn p-4 rounded-2xl bg-white/5 hover:bg-white/15 border-2 border-transparent text-left transition-all"
+              data-service="figma"
+              data-base-price="1400"
+              data-base-weeks="2"
+            >
+              <div class="text-xl mb-1">📐</div>
+              <div class="text-sm font-bold text-white">Figma-to-Code Build</div>
+              <div class="text-[11px] text-stone-400 font-mono">You have designs ready</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Parameter 2: Scale / Complexity -->
+        <div>
+          <label class="text-xs font-mono font-bold uppercase tracking-wider text-stone-400 mb-3 block">
+            2. Scope &amp; Page Volume
+          </label>
+          <div class="flex flex-wrap gap-2.5" id="scale-options">
+            <button
+              type="button"
+              class="scale-btn active px-4 py-2.5 rounded-full bg-rose-500 text-white font-bold text-xs transition-all"
+              data-multiplier="1"
+              data-extra-days="0"
+            >
+              Landing Page / 1–3 Key Pages
+            </button>
+            <button
+              type="button"
+              class="scale-btn px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-stone-300 font-bold text-xs transition-all"
+              data-multiplier="1.35"
+              data-extra-days="7"
+            >
+              4–7 Full Pages
+            </button>
+            <button
+              type="button"
+              class="scale-btn px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-stone-300 font-bold text-xs transition-all"
+              data-multiplier="1.7"
+              data-extra-days="14"
+            >
+              E-Commerce / Storefront
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Calculation Card (Right 2 cols) -->
+      <div class="lg:col-span-2 p-8 rounded-3xl bg-white text-stone-900 border-2 border-stone-800 shadow-2xl flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between pb-4 border-b border-stone-200 mb-6">
+            <span class="text-xs font-mono font-bold uppercase text-stone-500">Project Estimate</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          </div>
+
+          <div class="mb-6">
+            <span class="text-xs font-mono font-bold text-stone-500 uppercase block mb-1">
+              Estimated Investment
+            </span>
+            <div class="text-3xl sm:text-4xl font-black font-sans text-stone-900 tracking-tight" id="calc-price-display">
+              $2,200 – $2,800
+            </div>
+            <p class="text-[11px] text-stone-500 font-mono mt-1">
+              Fixed milestone pricing &bull; 0% surprise fees
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 mb-6">
+            <div class="flex items-center justify-between text-xs font-mono font-bold text-amber-950">
+              <span>Estimated Delivery:</span>
+              <span id="calc-timeline-display" class="text-rose-600">~3 Weeks</span>
+            </div>
+            <div class="text-[10px] text-stone-600 font-mono mt-1">
+              Includes 2 rounds of revisions &amp; video walkthrough
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Inquire Action -->
+        <form id="estimator-inquire-form" class="space-y-3">
+          <input
+            type="email"
+            id="estimator-email"
+            required
+            placeholder="Enter your work email..."
+            class="w-full px-4 py-3 rounded-full bg-stone-100 border border-stone-300 text-stone-900 placeholder-stone-400 text-xs font-medium focus:outline-none focus:border-rose-500 transition-colors"
+          />
+          <button
+            type="submit"
+            class="w-full py-3.5 rounded-full bg-stone-900 hover:bg-rose-500 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all duration-200 shadow-md active:scale-95"
+          >
+            <span>Lock In This Estimate</span>
+            <span>&rarr;</span>
+          </button>
+          <div id="estimator-feedback" class="text-center text-[11px] font-mono text-emerald-700 font-bold hidden"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  let basePrice = 2200;
+  let baseWeeks = 3;
+  let multiplier = 1;
+
+  const serviceBtns = document.querySelectorAll(".estimator-btn");
+  const scaleBtns = document.querySelectorAll(".scale-btn");
+  const priceDisplay = document.getElementById("calc-price-display");
+  const timelineDisplay = document.getElementById("calc-timeline-display");
+  const form = document.getElementById("estimator-inquire-form");
+  const feedback = document.getElementById("estimator-feedback");
+  const emailInput = document.getElementById("estimator-email");
+
+  function updateEstimate() {
+    const minP = Math.round(basePrice * multiplier);
+    const maxP = Math.round(minP * 1.25);
+    const w = Math.round(baseWeeks * (multiplier > 1.2 ? 1.4 : 1));
+
+    if (priceDisplay) {
+      priceDisplay.textContent = `$${minP.toLocaleString()} – $${maxP.toLocaleString()}`;
+    }
+    if (timelineDisplay) {
+      timelineDisplay.textContent = `~${w} Weeks`;
+    }
+  }
+
+  serviceBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      serviceBtns.forEach((b) => {
+        b.classList.remove("active", "border-rose-400", "bg-white/10");
+        b.classList.add("border-transparent", "bg-white/5");
+      });
+      btn.classList.add("active", "border-rose-400", "bg-white/10");
+      btn.classList.remove("border-transparent", "bg-white/5");
+
+      basePrice = parseFloat(btn.getAttribute("data-base-price") || "2200");
+      baseWeeks = parseFloat(btn.getAttribute("data-base-weeks") || "3");
+      updateEstimate();
+    });
+  });
+
+  scaleBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      scaleBtns.forEach((b) => {
+        b.classList.remove("active", "bg-rose-500", "text-white");
+        b.classList.add("bg-white/10", "text-stone-300");
+      });
+      btn.classList.add("active", "bg-rose-500", "text-white");
+      btn.classList.remove("bg-white/10", "text-stone-300");
+
+      multiplier = parseFloat(btn.getAttribute("data-multiplier") || "1");
+      updateEstimate();
+    });
+  });
+
+  if (form && feedback && emailInput) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      feedback.classList.remove("hidden");
+      feedback.textContent = `🎉 Inquired for ${emailInput.value}! Fatima will reply within 24h.`;
+      emailInput.value = "";
+    });
+  }
+</script>
