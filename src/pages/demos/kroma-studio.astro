@@ -8,6 +8,10 @@ import KromaEstimator from "../../components/demos/kroma/KromaEstimator.astro";
 import KromaFooter from "../../components/demos/kroma/KromaFooter.astro";
 import DemoFloatingBar from "../../components/demos/apex-ai/DemoFloatingBar.astro";
 import "../../styles/global.css";
+
+const siteUrl = Astro.site ?? new URL("https://fatiimahoseini.vercel.app");
+const canonicalURL = new URL(Astro.url.pathname, siteUrl);
+const ogImageURL = new URL("/images/demos/kroma-studio.png", siteUrl);
 ---
 
 <!doctype html>
@@ -20,6 +24,8 @@ import "../../styles/global.css";
       name="description"
       content="A playful, artistic, and colorful creative agency portfolio showcasing bespoke brand identity, interactive editorial layouts, and high-performance WordPress web development."
     />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalURL} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Open Graph -->
@@ -29,6 +35,12 @@ import "../../styles/global.css";
       content="Interactive artistic studio concept engineered by Fatima Hosseini with Astro & Tailwind CSS."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="KROMA Studio — Creative Brand & Digital Experience" />
+    <meta name="twitter:description" content="Interactive artistic studio concept engineered by Fatima Hosseini with Astro & Tailwind CSS." />
+    <meta name="twitter:image" content={ogImageURL} />
 
     <style is:global>
       ::selection {

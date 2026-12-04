@@ -7,6 +7,10 @@ import ApexFaq from "../../components/demos/apex-ai/ApexFaq.astro";
 import ApexFooter from "../../components/demos/apex-ai/ApexFooter.astro";
 import DemoFloatingBar from "../../components/demos/apex-ai/DemoFloatingBar.astro";
 import "../../styles/global.css";
+
+const siteUrl = Astro.site ?? new URL("https://fatiimahoseini.vercel.app");
+const canonicalURL = new URL(Astro.url.pathname, siteUrl);
+const ogImageURL = new URL("/images/demos/apex-ai.png", siteUrl);
 ---
 
 <!doctype html>
@@ -19,6 +23,8 @@ import "../../styles/global.css";
       name="description"
       content="A high-converting, production-ready SaaS & AI landing page designed with modern micro-interactions, live prompt playground, and dynamic pricing switcher."
     />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalURL} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Open Graph -->
@@ -28,6 +34,12 @@ import "../../styles/global.css";
       content="Production-ready interactive SaaS concept built with Astro and Tailwind CSS by Fatima Hosseini."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Apex AI — Autonomous Neural Agents SaaS Platform" />
+    <meta name="twitter:description" content="Production-ready interactive SaaS concept built with Astro and Tailwind CSS by Fatima Hosseini." />
+    <meta name="twitter:image" content={ogImageURL} />
 
     <style is:global>
       /* Scoped custom scrollbars and smooth selection for Apex AI */

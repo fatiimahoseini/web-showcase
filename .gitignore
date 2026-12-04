@@ -16,3 +16,6 @@ node_modules/
 
 # Windows
 Thumbs.db
+
+# Generated social media image exports
+instagram-exports/

@@ -79,30 +79,38 @@ const services = [
 
 const mockups = [
   {
+    id: "vault-pay",
     title: "Fintech Growth Platform",
     client: "Vault Pay",
     type: "Web App & Dashboard UI",
+    metric: "+42% Signup Conversion",
     gradient: "from-blue-600/20 to-cyan-500/10",
     tags: ["Figma", "Tailwind", "Responsive"],
   },
   {
+    id: "lumina-retreats",
     title: "Wellness & Spa Booking",
     client: "Lumina Retreats",
     type: "WordPress & WooCommerce",
+    metric: "3-Step Instant Booking",
     gradient: "from-emerald-600/20 to-teal-500/10",
     tags: ["Booking System", "Custom Theme"],
   },
   {
+    id: "horizon-living",
     title: "High-End Real Estate Portal",
     client: "Horizon Living",
     type: "Property Showcase & MLS",
+    metric: "Sub-1s Search Filtering",
     gradient: "from-blue-600/20 to-indigo-500/10",
     tags: ["Search Filters", "Virtual Tour UX"],
   },
   {
+    id: "promptly-saas",
     title: "AI Writing Assistant",
     client: "Promptly SaaS",
     type: "Product Landing Page",
+    metric: "4.8x Demo Activation",
     gradient: "from-sky-600/20 to-blue-500/10",
     tags: ["Conversion Focused", "Interactive"],
   },
@@ -195,7 +203,7 @@ const steps = [
 
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-surface border border-border text-xs text-muted font-mono shrink-0">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span>Phase 1: Concepts In Planning</span>
+          <span>3 Live Interactive Demos</span>
         </div>
       </div>
 
@@ -304,27 +312,88 @@ const steps = [
       <div class="grid sm:grid-cols-2 gap-6">
         {mockups.map((item) => (
           <div class="group rounded-2xl border border-border bg-surface overflow-hidden hover:border-borderHover transition-all duration-300">
-            <!-- Simulated screen container -->
-            <div class={`h-60 bg-gradient-to-br ${item.gradient} p-8 flex items-center justify-center relative overflow-hidden border-b border-border`}>
+            <!-- Stylized mini-UI preview -->
+            <div class={`h-60 bg-gradient-to-br ${item.gradient} p-6 sm:p-8 flex items-center justify-center relative overflow-hidden border-b border-border`}>
               <div class="absolute inset-0 bg-grid-pattern opacity-25"></div>
-              
-              <div class="w-full max-w-xs rounded-lg bg-background/95 border border-border shadow-xl p-4 transition-transform duration-500 group-hover:scale-105">
-                <div class="flex items-center justify-between border-b border-border pb-2 mb-3">
-                  <span class="text-xs font-bold text-foreground truncate">{item.client}</span>
-                  <span class="text-[10px] font-mono text-primary">Live Case</span>
+
+              <div class="w-full max-w-xs rounded-xl bg-background/95 backdrop-blur-md border border-border shadow-xl p-4 transition-transform duration-500 group-hover:scale-105">
+                <div class="flex items-center justify-between border-b border-border pb-2.5 mb-3">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-primary"></span>
+                    <span class="text-xs font-bold text-foreground truncate">{item.client}</span>
+                  </div>
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-primary/10 text-primary">UI Concept</span>
                 </div>
-                <div class="space-y-1.5">
-                  <div class="h-2.5 bg-foreground/15 rounded w-4/5"></div>
-                  <div class="h-2 bg-foreground/10 rounded w-full"></div>
-                  <div class="h-2 bg-foreground/10 rounded w-3/5"></div>
-                </div>
+
+                {item.id === "vault-pay" && (
+                  <div class="space-y-2.5">
+                    <div class="flex items-baseline justify-between">
+                      <span class="text-[10px] font-mono text-muted">MONTHLY VOLUME</span>
+                      <span class="text-xs font-bold text-emerald-500">+28.4%</span>
+                    </div>
+                    <div class="text-lg font-extrabold text-foreground tracking-tight">$1,482,900</div>
+                    <div class="flex items-end gap-1.5 h-10 pt-1">
+                      <div class="flex-1 bg-blue-500/25 rounded-t h-4"></div>
+                      <div class="flex-1 bg-blue-500/40 rounded-t h-6"></div>
+                      <div class="flex-1 bg-blue-500/35 rounded-t h-5"></div>
+                      <div class="flex-1 bg-blue-500/60 rounded-t h-8"></div>
+                      <div class="flex-1 bg-blue-500/80 rounded-t h-7"></div>
+                      <div class="flex-1 bg-cyan-400 rounded-t h-10"></div>
+                    </div>
+                  </div>
+                )}
+
+                {item.id === "lumina-retreats" && (
+                  <div class="space-y-2.5">
+                    <div class="flex items-center justify-between text-[11px]">
+                      <span class="font-semibold text-foreground">Thermal Sanctuary</span>
+                      <span class="font-mono text-emerald-500">$240 / session</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5 text-[10px] font-mono">
+                      <div class="py-1.5 text-center rounded-md border border-border text-muted">10:30 AM</div>
+                      <div class="py-1.5 text-center rounded-md bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-semibold">02:00 PM</div>
+                      <div class="py-1.5 text-center rounded-md border border-border text-muted">04:30 PM</div>
+                    </div>
+                    <div class="py-1.5 rounded-lg bg-foreground text-background text-[10px] font-semibold text-center">
+                      Reserve Experience &rarr;
+                    </div>
+                  </div>
+                )}
+
+                {item.id === "horizon-living" && (
+                  <div class="space-y-2.5">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold text-foreground">Villa Aurelia &bull; Marbella</span>
+                      <span class="text-[11px] font-mono font-semibold text-primary">$3.8M</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-[10px] font-mono text-muted">
+                      <span class="px-1.5 py-0.5 rounded bg-surfaceHover border border-border">5 Beds</span>
+                      <span class="px-1.5 py-0.5 rounded bg-surfaceHover border border-border">620 m&sup2;</span>
+                      <span class="px-1.5 py-0.5 rounded bg-surfaceHover border border-border">360&deg; Tour</span>
+                    </div>
+                    <div class="h-2 w-full rounded-full bg-surfaceHover overflow-hidden">
+                      <div class="h-full w-3/4 bg-gradient-to-r from-blue-500 to-indigo-400 rounded-full"></div>
+                    </div>
+                  </div>
+                )}
+
+                {item.id === "promptly-saas" && (
+                  <div class="space-y-2">
+                    <div class="px-2.5 py-1.5 rounded-lg bg-surfaceHover border border-border text-[10px] font-mono text-muted truncate">
+                      /rewrite --tone=&quot;executive&quot; --concise
+                    </div>
+                    <div class="p-2 rounded-lg bg-sky-500/10 border border-sky-500/20 text-[10px] text-foreground/85 leading-relaxed">
+                      &ldquo;Ship clarity in seconds with context-aware brand voice controls.&rdquo;
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 
             <div class="p-6">
               <div class="flex items-center justify-between mb-1">
                 <span class="text-xs font-mono text-muted">{item.type}</span>
-                <span class="text-xs font-semibold text-primary">{item.client}</span>
+                <span class="text-xs font-semibold text-primary">{item.metric}</span>
               </div>
               <h3 class="text-lg font-bold text-foreground">
                 {item.title}
@@ -376,7 +445,7 @@ const steps = [
           <span>fatiimahoseini@gmail.com</span>
         </a>
 
-        <!-- Social Channels: Telegram, Instagram, LinkedIn -->
+        <!-- Social Channels: Telegram, Instagram, LinkedIn, GitHub -->
         <div class="flex items-center gap-2.5">
           <!-- Telegram -->
           <a
@@ -394,11 +463,11 @@ const steps = [
 
           <!-- Instagram -->
           <a
-            href="https://instagram.com/"
+            href="https://instagram.com/ui.webdesign_"
             target="_blank"
             rel="noopener noreferrer"
             class="w-12 h-12 rounded-xl border border-border hover:border-borderHover bg-surface hover:bg-surfaceHover text-foreground hover:text-primary transition-all duration-200 flex items-center justify-center shadow-sm hover:shadow-md hover:scale-105 active:scale-95 group"
-            title="Instagram"
+            title="Instagram: @ui.webdesign_"
             aria-label="Instagram"
           >
             <svg class="w-5 h-5 transition-transform group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24">
@@ -417,6 +486,20 @@ const steps = [
           >
             <svg class="w-5 h-5 transition-transform group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24">
               <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.2a1.66 1.66 0 0 0-1.66 1.66c0 .92.74 1.66 1.66 1.66.92 0 1.66-.74 1.66-1.66 0-.92-.74-1.66-1.66-1.66Z"/>
+            </svg>
+          </a>
+
+          <!-- GitHub -->
+          <a
+            href="https://github.com/fatiimahoseini"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-12 h-12 rounded-xl border border-border hover:border-borderHover bg-surface hover:bg-surfaceHover text-foreground hover:text-primary transition-all duration-200 flex items-center justify-center shadow-sm hover:shadow-md hover:scale-105 active:scale-95 group"
+            title="GitHub: @fatiimahoseini"
+            aria-label="GitHub"
+          >
+            <svg class="w-5 h-5 transition-transform group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
             </svg>
           </a>
         </div>

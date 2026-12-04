@@ -30,13 +30,16 @@ import ThemeToggle from "./ThemeToggle.astro";
       <a href="#process" class="hover:text-foreground transition-colors">
         Workflow
       </a>
+      <a href="#showcase" class="hover:text-foreground transition-colors">
+        Case Studies
+      </a>
       <a href="#contact" class="hover:text-foreground transition-colors">
         Contact
       </a>
     </nav>
 
     <!-- Right Actions -->
-    <div class="flex items-center gap-3">
+    <div class="flex items-center gap-2.5 sm:gap-3">
       <!-- Availability pill -->
       <div class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -47,10 +50,52 @@ import ThemeToggle from "./ThemeToggle.astro";
 
       <a
         href="#contact"
-        class="inline-flex items-center justify-center px-4 py-2 rounded-xl text-xs font-semibold bg-foreground text-background hover:opacity-90 active:scale-95 transition-all shadow-sm"
+        class="inline-flex items-center justify-center px-3.5 sm:px-4 py-2 rounded-xl text-xs font-semibold bg-foreground text-background hover:opacity-90 active:scale-95 transition-all shadow-sm"
       >
         Hire Me
       </a>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        class="md:hidden p-2 rounded-xl text-muted hover:text-foreground hover:bg-surfaceHover border border-transparent hover:border-border transition"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
     </div>
   </div>
+
+  <!-- Mobile Dropdown Menu -->
+  <div id="mobile-menu" class="hidden md:hidden border-t border-border bg-background/95 backdrop-blur-xl px-4 py-4">
+    <nav class="flex flex-col gap-3 text-xs font-medium text-muted">
+      <a href="#demos" class="mobile-nav-link py-1.5 hover:text-foreground transition-colors">Interactive Demos</a>
+      <a href="#services" class="mobile-nav-link py-1.5 hover:text-foreground transition-colors">Services</a>
+      <a href="#process" class="mobile-nav-link py-1.5 hover:text-foreground transition-colors">Workflow</a>
+      <a href="#showcase" class="mobile-nav-link py-1.5 hover:text-foreground transition-colors">Case Studies</a>
+      <a href="#contact" class="mobile-nav-link py-1.5 hover:text-foreground transition-colors">Contact</a>
+    </nav>
+  </div>
 </header>
+
+<script is:inline>
+  (function () {
+    const btn = document.getElementById("mobile-menu-toggle");
+    const menu = document.getElementById("mobile-menu");
+    if (!btn || !menu) return;
+    btn.addEventListener("click", () => {
+      const isHidden = menu.classList.toggle("hidden");
+      btn.setAttribute("aria-expanded", String(!isHidden));
+    });
+    menu.querySelectorAll(".mobile-nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        menu.classList.add("hidden");
+        btn.setAttribute("aria-expanded", "false");
+      });
+    });
+  })();
+</script>

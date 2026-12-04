@@ -3,6 +3,7 @@ import tailwind from '@astrojs/tailwind';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://fatiimahoseini.vercel.app',
   integrations: [
     tailwind({
       applyBaseStyles: false,

@@ -10,6 +10,10 @@ import AuraFooter from "../../components/demos/aura/AuraFooter.astro";
 import AuraCartDrawer from "../../components/demos/aura/AuraCartDrawer.astro";
 import DemoFloatingBar from "../../components/demos/apex-ai/DemoFloatingBar.astro";
 import "../../styles/global.css";
+
+const siteUrl = Astro.site ?? new URL("https://fatiimahoseini.vercel.app");
+const canonicalURL = new URL(Astro.url.pathname, siteUrl);
+const ogImageURL = new URL("/images/demos/aura-objects.png", siteUrl);
 ---
 
 <!doctype html>
@@ -22,6 +26,8 @@ import "../../styles/global.css";
       name="description"
       content="An editorial, nude-toned luxury e-commerce experience featuring real photography, an interactive slide-over cart drawer, instant material swatcher, bespoke stone configurator, and living sanctuary lookbook."
     />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalURL} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Google Fonts for Editorial Luxury Display Serif -->
@@ -39,6 +45,12 @@ import "../../styles/global.css";
       content="Quiet luxury e-commerce concept engineered by Fatima Hosseini."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AURA Objects — Minimalist Luxury Commerce" />
+    <meta name="twitter:description" content="Quiet luxury e-commerce concept engineered by Fatima Hosseini." />
+    <meta name="twitter:image" content={ogImageURL} />
 
     <style is:global>
       /* Luxury serif customization */
